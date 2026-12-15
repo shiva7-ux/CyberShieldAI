@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+
+    <title>Cyber Safety Tips - Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+
+        /* SAFETY TIPS PAGE */
+
+        .tips-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .tips-heading {
+            text-align: center;
+            width: 100%;
+            margin: 0 auto 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tips-main-icon {
+            font-size: 65px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 15px #00D9FF);
+        }
+
+        .tips-heading h1 {
+            color: #00E5FF;
+            font-size: 32px;
+            margin: 0 auto 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .tips-heading h2 {
+            color: #FFD700;
+            font-size: 21px;
+            margin: 0 auto 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .tips-heading p {
+            color: #C5D8F5;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* INTRODUCTION */
+
+        .tips-intro {
+            background: linear-gradient(145deg, #12345A, #0B2140);
+            border: 1px solid #00D9FF;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .tips-intro h3 {
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+
+        .tips-intro p {
+            color: white;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* TIPS GRID */
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .tip-card {
+            background: linear-gradient(145deg, #12345A, #0B2140);
+            border: 1px solid #315C83;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .tip-card:hover {
+            border-color: #00E5FF;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px #00D9FF22;
+        }
+
+        .tip-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .tip-card h3 {
+            color: #00E5FF;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .tip-card p {
+            color: #C5D8F5;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .tip-card ul {
+            padding-left: 20px;
+            color: white;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* GOLDEN RULE - CENTERED ALIGNMENT */
+
+        .golden-rule {
+            margin-top: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            background: linear-gradient(90deg, #604A00, #8A6500);
+            border: 1px solid #FFD700;
+            border-radius: 14px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .golden-rule h2 {
+            color: #FFD700;
+            margin: 0 auto 15px;
+            padding: 0;
+            text-align: center;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+        .golden-rule p {
+            color: white;
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* STUDENT CHECKLIST */
+
+        .checklist-card {
+            margin-top: 25px;
+            padding: 22px;
+            background: #12345A;
+            border-left: 4px solid #00E5FF;
+            border-radius: 12px;
+        }
+
+        .checklist-card h3 {
+            color: #00E5FF;
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: white;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            cursor: pointer;
+        }
+
+        .checklist-item input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: #00E5FF;
+            flex-shrink: 0;
+        }
+
+        .checklist-progress {
+            color: #FFD700;
+            font-size: 13px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .reset-checklist-button {
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #D84343;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .reset-checklist-button:hover {
+            background: #B71C1C;
+        }
+
+        /* BACK BUTTON */
+
+        .tips-back {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .tips-back a {
+            display: inline-block;
+            text-decoration: none;
+            background: #00897B;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .tips-back a:hover {
+            background: #00A896;
+        }
+
+        /* COMMON FOOTER DESIGN - SAME AS EMERGENCY PAGE */
+
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            .tips-container {
+                padding: 22px 14px;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-heading h1 {
+                font-size: 27px;
+            }
+
+            .tips-heading h2 {
+                font-size: 18px;
+            }
+
+            .golden-rule {
+                padding: 22px 14px;
+            }
+
+            .golden-rule h2 {
+                font-size: 19px;
+            }
+
+            .golden-rule p {
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="tips-container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="tips-heading">
+
+            <div class="tips-main-icon">🛡️</div>
+
+            <h1>CYBER SAFETY TIPS</h1>
+
+            <h2>Stay Smart – Stay Safe Online</h2>
+
+            <p>
+                Learn how to protect yourself, your family
+                and your personal information in the digital world.
+            </p>
+
+        </section>
+
+        <!-- INTRODUCTION -->
+
+        <section class="tips-intro">
+
+            <h3>🌐 Why Is Cyber Safety Important?</h3>
+
+            <p>
+                The internet helps us learn, communicate and explore.
+                But cybercriminals may use fake messages, harmful links
+                and online tricks to steal personal information.
+                Following simple safety rules can reduce these risks.
+            </p>
+
+        </section>
+
+        <!-- SAFETY TIPS GRID -->
+
+        <section class="tips-grid">
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🔐</div>
+
+                <h3>1. Strong Passwords</h3>
+
+                <p>
+                    Protect your online accounts with strong and unique passwords.
+                </p>
+
+                <ul>
+                    <li>Use long passwords or passphrases.</li>
+                    <li>Use different passwords for important accounts.</li>
+                    <li>Never share passwords with strangers.</li>
+                    <li>Use a password manager if appropriate.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">📩</div>
+
+                <h3>2. OTP and UPI Safety</h3>
+
+                <p>
+                    Never reveal confidential banking or payment information.
+                </p>
+
+                <ul>
+                    <li>Never share your OTP with anyone.</li>
+                    <li>Never disclose your UPI PIN.</li>
+                    <li>Receiving money through UPI does not require entering your PIN.</li>
+                    <li>Verify payment requests carefully.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🔗</div>
+
+                <h3>3. Avoid Suspicious Links</h3>
+
+                <p>
+                    Unknown links may lead to fake websites or harmful downloads.
+                </p>
+
+                <ul>
+                    <li>Do not click unexpected links.</li>
+                    <li>Check the website address carefully.</li>
+                    <li>Avoid unknown shortened links.</li>
+                    <li>Visit official websites directly.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">📱</div>
+
+                <h3>4. Mobile Phone Security</h3>
+
+                <p>
+                    Keep your mobile phone protected from unauthorised access.
+                </p>
+
+                <ul>
+                    <li>Use a screen lock.</li>
+                    <li>Install apps only from trusted sources.</li>
+                    <li>Review app permissions.</li>
+                    <li>Install security updates regularly.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">👥</div>
+
+                <h3>5. Social Media Safety</h3>
+
+                <p>
+                    Protect your identity and privacy while using social media.
+                </p>
+
+                <ul>
+                    <li>Do not share your home address publicly.</li>
+                    <li>Do not share passwords or private photos.</li>
+                    <li>Accept requests only from people you know.</li>
+                    <li>Block and report suspicious accounts.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🏦</div>
+
+                <h3>6. Online Banking Safety</h3>
+
+                <p>
+                    Be careful while using banking and payment applications.
+                </p>
+
+                <ul>
+                    <li>Use official banking applications.</li>
+                    <li>Never install apps suggested by unknown callers.</li>
+                    <li>Check the receiver before making payments.</li>
+                    <li>Report unauthorised transactions immediately.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🎁</div>
+
+                <h3>7. Avoid Fake Offers</h3>
+
+                <p>
+                    Fraudsters may attract people with unrealistic rewards.
+                </p>
+
+                <ul>
+                    <li>Do not trust unexpected lottery messages.</li>
+                    <li>Be cautious of guaranteed investment returns.</li>
+                    <li>Do not pay fees to claim unexpected prizes.</li>
+                    <li>Verify offers with official organisations.</li>
+                </ul>
+
+            </div>
+
+            <div class="tip-card">
+
+                <div class="tip-icon">🤖</div>
+
+                <h3>8. AI and Deepfake Awareness</h3>
+
+                <p>
+                    Artificial intelligence can create fake voices, images and videos.
+                </p>
+
+                <ul>
+                    <li>Verify unusual requests for money.</li>
+                    <li>Call the person using a known phone number.</li>
+                    <li>Do not trust a video or voice message blindly.</li>
+                    <li>Think before sharing AI-generated content.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- GOLDEN RULE -->
+
+        <section class="golden-rule">
+
+            <h2>⭐ THE GOLDEN RULE OF CYBER SAFETY</h2>
+
+            <p>
+                STOP – THINK – VERIFY – THEN ACT!
+
+                <br><br>
+
+                Never share OTPs, passwords or banking PINs.
+                Never rush into clicking unknown links.
+            </p>
+
+        </section>
+
+        <!-- STUDENT CHECKLIST -->
+
+        <section class="checklist-card">
+
+            <h3>✅ My Cyber Safety Checklist</h3>
+
+            <p style="color:#C5D8F5; font-size:13px; margin-bottom:18px;">
+                Tick the safety rules you follow.
+            </p>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="0">
+                I use strong passwords.
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="1">
+                I never share OTPs or passwords.
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="2">
+                I avoid unknown links.
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="3">
+                I install apps from trusted sources.
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="4">
+                I protect my personal information.
+            </label>
+
+            <label class="checklist-item">
+                <input type="checkbox" class="safety-check" data-index="5">
+                I verify suspicious messages.
+            </label>
+
+            <p class="checklist-progress" id="progress">
+                Safety rules followed: 0 / 6
+            </p>
+
+            <button
+                type="button"
+                class="reset-checklist-button"
+                onclick="resetChecklist()">
+                RESET CHECKLIST
+            </button>
+
+        </section>
+
+        <!-- BACK BUTTON -->
+
+        <div class="tips-back">
+
+            <a href="home.html">
+                ← BACK TO DASHBOARD
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+
+    </footer>
+
+    <!-- CHECKLIST JAVASCRIPT -->
+
+    <script>
+
+        const checklistKey = "cyberShieldSafetyChecklist";
+
+        // SAVE CHECKLIST PROGRESS
+
+        function updateProgress() {
+
+            const checkboxes = document.querySelectorAll(".safety-check");
+
+            let completed = 0;
+            const checkedItems = [];
+
+            checkboxes.forEach((box, index) => {
+
+                checkedItems[index] = box.checked;
+
+                if (box.checked) {
+                    completed++;
+                }
+
+            });
+
+            document.getElementById("progress").textContent =
+                "Safety rules followed: " +
+                completed + " / " + checkboxes.length;
+
+            try {
+
+                localStorage.setItem(
+                    checklistKey,
+                    JSON.stringify(checkedItems)
+                );
+
+            } catch (error) {
+
+                console.error("Unable to save checklist:", error);
+
+            }
+
+        }
+
+        // LOAD PREVIOUS CHECKLIST PROGRESS
+
+        function loadChecklist() {
+
+            const checkboxes = document.querySelectorAll(".safety-check");
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(checklistKey) || "[]"
+                );
+
+                checkboxes.forEach((box, index) => {
+                    box.checked = saved[index] === true;
+                });
+
+            } catch (error) {
+
+                console.error("Checklist loading error:", error);
+
+            }
+
+            updateProgress();
+
+        }
+
+        // RESET CHECKLIST
+
+        function resetChecklist() {
+
+            const confirmed = confirm(
+                "Are you sure you want to reset your safety checklist?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            document.querySelectorAll(".safety-check").forEach(box => {
+                box.checked = false;
+            });
+
+            updateProgress();
+
+        }
+
+        // CHECKBOX EVENT LISTENERS
+
+        document.querySelectorAll(".safety-check").forEach(box => {
+
+            box.addEventListener("change", updateProgress);
+
+        });
+
+        // LOAD WHEN PAGE OPENS
+
+        loadChecklist();
+
+    </script>
+
+    <!-- PWA SERVICE WORKER REGISTRATION -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function() {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(function(registration) {
+
+                        console.log(
+                            "Cyber Shield AI PWA registered:",
+                            registration.scope
+                        );
+
+                    })
+
+                    .catch(function(error) {
+
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+

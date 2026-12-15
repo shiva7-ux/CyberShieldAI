@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07152e">
+
+    <title>Cyber Shield AI - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        /* CENTER FEATURE SECTION HEADING */
+
+        h2.section-title {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
+            margin: 30px auto 25px !important;
+            padding: 0 !important;
+            position: relative !important;
+            left: auto !important;
+            right: auto !important;
+            transform: none !important;
+            float: none !important;
+            box-sizing: border-box;
+            grid-column: 1 / -1;
+        }
+
+        /* COMMON FOOTER DESIGN - SAME AS EMERGENCY PAGE */
+
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- DASHBOARD -->
+
+    <main class="dashboard">
+
+        <div class="welcome-section">
+
+            <h1>🛡️ CYBER SHIELD AI</h1>
+
+            <h2>Welcome to Security Dashboard</h2>
+
+            <p>
+                Your Digital World, Our Protection.
+            </p>
+
+        </div>
+
+        <!-- SECURITY STATUS -->
+
+        <section class="status-card">
+
+            <div class="status-icon">🔐</div>
+
+            <div>
+                <h3>Cyber Security Centre</h3>
+
+                <p>
+                    AI detection engine integration
+                    is coming soon.
+                </p>
+
+                <span class="status-label">
+                    SYSTEM READY FOR DEMO
+                </span>
+            </div>
+
+        </section>
+
+        <!-- FEATURE CARDS -->
+
+        <h2 class="section-title">
+            Explore Security Features
+        </h2>
+
+        <div class="feature-grid">
+
+            <a href="url-scanner.html"
+               class="feature-card">
+
+                <div class="feature-icon">🔗</div>
+
+                <h3>AI URL Scanner</h3>
+
+                <p>
+                    Detect suspicious and
+                    phishing website links.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+            <a href="qr-scanner.html"
+               class="feature-card">
+
+                <div class="feature-icon">📷</div>
+
+                <h3>QR Safety Scanner</h3>
+
+                <p>
+                    Scan QR codes and check
+                    website destinations.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+            <a href="message-scanner.html"
+               class="feature-card">
+
+                <div class="feature-icon">💬</div>
+
+                <h3>Scam Message Detector</h3>
+
+                <p>
+                    Identify suspicious SMS
+                    and WhatsApp messages.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+            <a href="history.html"
+               class="feature-card">
+
+                <div class="feature-icon">📋</div>
+
+                <h3>Threat History</h3>
+
+                <p>
+                    View your previously
+                    checked links and messages.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+            <a href="safety-tips.html"
+               class="feature-card">
+
+                <div class="feature-icon">🛡️</div>
+
+                <h3>Cyber Safety Tips</h3>
+
+                <p>
+                    Learn about OTP, UPI,
+                    passwords and online fraud.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+            <a href="emergency.html"
+               class="feature-card">
+
+                <div class="feature-icon">🚨</div>
+
+                <h3>Emergency Help</h3>
+
+                <p>
+                    Find cybercrime reporting
+                    and emergency assistance.
+                </p>
+
+                <span>Explore →</span>
+
+            </a>
+
+        </div>
+
+        <!-- SAFETY MESSAGE -->
+
+        <section class="safety-message">
+
+            <h3>💡 Remember</h3>
+
+            <p>
+                Never share your OTP, PIN or
+                passwords with anyone.
+                Think Before You Click!
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+    </footer>
+
+    <!-- PWA SERVICE WORKER -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register(
+                    "service-worker.js"
+                );
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

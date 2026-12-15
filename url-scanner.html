@@ -1,0 +1,1079 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <meta name="description" content="Cyber Shield AI - Website URL Scanner">
+
+    <title>AI URL Scanner - Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+
+        /* SCANNER HEADING ALIGNMENT */
+
+        .scanner-heading {
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scanner-heading h1,
+        .scanner-heading h2,
+        .scanner-heading p {
+            width: 100%;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .scanner-heading h2 {
+            line-height: 1.4;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* TWO SECURITY RESULT BUTTONS */
+
+        .url-result-options {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .url-status-button {
+            flex: 1;
+            min-width: 120px;
+            padding: 13px 10px;
+            border: 2px solid #607080;
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            opacity: 0.45;
+            cursor: default;
+            transition: 0.3s;
+        }
+
+        .url-status-button.active-safe {
+            background: #087f3e;
+            border-color: #00ff80;
+            color: white;
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(0, 255, 128, 0.4);
+        }
+
+        .url-status-button.active-danger {
+            background: #bd1717;
+            border-color: #ff4545;
+            color: white;
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(255, 50, 50, 0.4);
+        }
+
+        /* COMMON FOOTER DESIGN */
+
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* SCAN BUTTON LOADING STATE */
+
+        .scan-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 400px) {
+
+            .url-result-options {
+                gap: 8px;
+            }
+
+            .url-status-button {
+                min-width: 100px;
+                font-size: 14px;
+                padding: 12px 6px;
+            }
+
+            .scanner-heading h2 {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- URL SCANNER PAGE -->
+
+    <main class="scanner-container">
+
+        <div class="scanner-heading">
+
+            <div class="scanner-shield">🛡️</div>
+
+            <h1>AI URL SCANNER</h1>
+
+            <h2>Intelligent Website Security Checker</h2>
+
+            <p>
+                Check website links before clicking.
+                Stay protected from phishing attacks.
+            </p>
+
+        </div>
+
+        <!-- SCANNER CARD -->
+
+        <section class="url-scanner-card">
+
+            <div class="scanner-title">
+                <span>🔍</span>
+                <h3>Scan Website URL</h3>
+            </div>
+
+            <label for="websiteURL">
+                Enter or paste website address
+            </label>
+
+            <input
+                type="text"
+                id="websiteURL"
+                placeholder="Example: https://www.example.com"
+                autocomplete="url"
+            >
+
+            <button
+                type="button"
+                class="scan-button"
+                onclick="scanURL()">
+
+                🔍 SCAN WEBSITE
+
+            </button>
+
+            <p class="input-note">
+                Do not open suspicious website links.
+            </p>
+
+            <!-- TWO SECURITY RESULT BUTTONS -->
+
+            <div class="url-result-options">
+
+                <button
+                    type="button"
+                    id="safeButton"
+                    class="url-status-button"
+                    disabled>
+
+                    🟢 SAFE
+
+                </button>
+
+                <button
+                    type="button"
+                    id="highRiskButton"
+                    class="url-status-button"
+                    disabled>
+
+                    🔴 FAKE / UNSAFE
+
+                </button>
+
+            </div>
+
+            <!-- RESULT SECTION -->
+
+            <div id="resultBox" class="result-box">
+
+                <div class="result-icon">🛡️</div>
+
+                <h3 id="resultTitle">
+                    Ready to Scan
+                </h3>
+
+                <p id="resultMessage">
+                    Enter a website address above
+                    to begin the scan.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- RISK INFORMATION -->
+
+        <section class="risk-section">
+
+            <h3>Understanding Security Results</h3>
+
+            <div class="risk-card low-risk">
+
+                <span>🟢</span>
+
+                <div>
+
+                    <h4>SAFE</h4>
+
+                    <p>
+                        No known threats were found by the
+                        completed Gemini AI and OpenPhish checks.
+                        This does not guarantee complete safety.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="risk-card high-risk">
+
+                <span>🔴</span>
+
+                <div>
+
+                    <h4>FAKE / UNSAFE</h4>
+
+                    <p>
+                        Suspicious website characteristics,
+                        brand impersonation or known phishing
+                        threats were detected. Avoid opening
+                        the link.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SAFETY MESSAGE -->
+
+        <section class="url-safety-note">
+
+            <h3>💡 Safety Reminder</h3>
+
+            <p>
+                Never enter your bank details, OTP,
+                UPI PIN or passwords on unknown websites.
+            </p>
+
+            <p class="disclaimer">
+                A SAFE result means no known threats were found
+                by the completed security checks. It does not
+                guarantee that a website is harmless.
+            </p>
+
+        </section>
+
+        <!-- BACK BUTTON -->
+
+        <div class="back-button-area">
+
+            <a href="home.html" class="back-button">
+                ← BACK TO DASHBOARD
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- BOTTOM FOOTER -->
+
+    <footer>
+
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // FASTAPI BACKEND ADDRESS
+
+        const API_URL = "http://127.0.0.1:8000/analyze-url";
+
+
+        // RESET SECURITY RESULT BUTTONS
+
+        function resetResultButtons() {
+
+            document.getElementById("safeButton").className =
+                "url-status-button";
+
+            document.getElementById("highRiskButton").className =
+                "url-status-button";
+
+        }
+
+
+        // SCAN WEBSITE URL
+
+        async function scanURL() {
+
+            const urlInput =
+                document.getElementById("websiteURL").value.trim();
+
+            const resultBox =
+                document.getElementById("resultBox");
+
+            const resultTitle =
+                document.getElementById("resultTitle");
+
+            const resultMessage =
+                document.getElementById("resultMessage");
+
+            const scanButton =
+                document.querySelector(".scan-button");
+
+
+            // RESET PREVIOUS RESULT
+
+            resetResultButtons();
+
+            resultMessage.style.whiteSpace = "normal";
+
+
+            // CHECK EMPTY INPUT
+
+            if (urlInput === "") {
+
+                alert("Please enter a website URL!");
+
+                return;
+
+            }
+
+
+            let checkedURL;
+
+
+            // URL VALIDATION
+
+            try {
+
+                checkedURL = new URL(
+
+                    /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//
+                    .test(urlInput)
+
+                    ? urlInput
+
+                    : "https://" + urlInput
+
+                );
+
+
+                if (
+
+                    !["http:", "https:"].includes(
+                        checkedURL.protocol
+                    ) ||
+
+                    !checkedURL.hostname.includes(".") ||
+
+                    checkedURL.hostname.includes(" ")
+
+                ) {
+
+                    throw new Error("Invalid URL");
+
+                }
+
+            }
+
+            catch (error) {
+
+                showScanError(
+                    "INVALID URL",
+                    "Please enter a valid website address."
+                );
+
+                return;
+
+            }
+
+
+            // SHOW SCANNING STATUS
+
+            scanButton.disabled = true;
+
+            scanButton.textContent =
+                "ANALYSING WEBSITE...";
+
+            resultBox.className = "result-box";
+
+            resultTitle.textContent =
+                "Analysing Website...";
+
+            resultMessage.textContent =
+                "Connecting to Cyber Shield AI security backend. Please wait.";
+
+
+            try {
+
+                // SEND URL TO PYTHON FASTAPI BACKEND
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type": "application/json",
+
+                        "Accept": "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        url: checkedURL.href
+
+                    })
+
+                });
+
+
+                // READ BACKEND RESPONSE
+
+                const data = await response.json();
+
+
+                // HANDLE BACKEND SCAN ERROR
+
+                if (data.status === "error") {
+
+                    showScanError(
+
+                        "SCAN INCOMPLETE",
+
+                        data.message ||
+
+                        "Unable to verify this website. Please try scanning again."
+
+                    );
+
+                    return;
+
+                }
+
+
+                // HANDLE HTTP OR API ERROR
+
+                if (!response.ok) {
+
+                    throw new Error(
+
+                        data.message || "URL analysis failed."
+
+                    );
+
+                }
+
+
+                // VERIFY SUCCESSFUL RESPONSE
+
+                if (data.status !== "success") {
+
+                    showScanError(
+
+                        "SCAN INCOMPLETE",
+
+                        "The security scanner returned an unexpected response. Please try again."
+
+                    );
+
+                    return;
+
+                }
+
+
+                // DISPLAY BACKEND RESULT
+
+                const resultDisplayed = displayURLResult(data);
+
+
+                // SAVE ONLY VALID SECURITY RESULTS
+
+                if (resultDisplayed === true) {
+
+                    const historyStatus =
+
+                        data.classification === "HIGH_RISK"
+
+                        ? "High Risk"
+
+                        : "Not Flagged";
+
+
+                    saveURLHistory(
+
+                        data.url || checkedURL.href,
+
+                        historyStatus
+
+                    );
+
+                }
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+                    "URL scanning error:",
+                    error
+                );
+
+
+                showScanError(
+
+                    "BACKEND CONNECTION ERROR",
+
+                    "Unable to connect to the Cyber Shield AI backend.\n\n" +
+
+                    "Please check whether the Python backend is running.\n\n" +
+
+                    "Technical detail: " + error.message
+
+                );
+
+            }
+
+
+            finally {
+
+                scanButton.disabled = false;
+
+                scanButton.textContent =
+                    "🔍 SCAN WEBSITE";
+
+            }
+
+        }
+
+
+
+        // PREPARE GEMINI AND OPENPHISH ANALYSIS DETAILS
+
+        function getSecurityDetails(data) {
+
+            const details = [];
+
+            const reasons = Array.isArray(data.reasons)
+                ? data.reasons
+                : [];
+
+            const geminiReasons =
+                Array.isArray(data.gemini?.reasons)
+                    ? data.gemini.reasons
+                    : [];
+
+
+            // GENERAL DETECTION REASONS
+
+            const allReasons = [
+                ...new Set([...reasons, ...geminiReasons])
+            ];
+
+
+            if (allReasons.length > 0) {
+
+                details.push("Detection Details:");
+
+                allReasons.forEach(reason => {
+
+                    details.push("• " + reason);
+
+                });
+
+            }
+
+
+            // GEMINI STATUS
+
+            details.push("");
+
+            details.push("AI Security Analysis:");
+
+            if (data.gemini?.status === "checked") {
+
+                details.push(
+                    "Gemini AI: Analysis completed"
+                );
+
+                if (
+                    typeof data.gemini.confidence === "number"
+                ) {
+
+                    details.push(
+                        "AI Confidence: " +
+                        data.gemini.confidence +
+                        "%"
+                    );
+
+                }
+
+                details.push(
+                    "AI Suspicious: " +
+                    (data.gemini.suspicious ? "Yes" : "No")
+                );
+
+            }
+
+            else {
+
+                details.push(
+                    "Gemini AI: Not available"
+                );
+
+            }
+
+
+            // OPENPHISH STATUS
+
+            details.push("");
+
+            details.push("Phishing Database Check:");
+
+            if (data.openphish?.status === "checked") {
+
+                details.push(
+                    "OpenPhish: Check completed"
+                );
+
+                details.push(
+                    "Known phishing URL: " +
+                    (data.openphish.listed ? "Yes" : "No")
+                );
+
+            }
+
+            else {
+
+                details.push(
+                    "OpenPhish: Not available"
+                );
+
+            }
+
+
+            // BRAND IMPERSONATION
+
+            if (data.brand_impersonation) {
+
+                details.push("");
+
+                details.push("Brand Impersonation:");
+
+                details.push(
+                    data.brand_impersonation.detected
+                        ? "Detected"
+                        : "Not detected"
+                );
+
+                if (data.brand_impersonation.brand) {
+
+                    details.push(
+                        "Brand: " +
+                        data.brand_impersonation.brand
+                    );
+
+                }
+
+            }
+
+
+            // SAFETY RECOMMENDATION
+
+            details.push("");
+
+            details.push("Safety Recommendation:");
+
+            details.push(
+                data.recommendation ||
+                "Verify the website independently."
+            );
+
+
+            // IMPORTANT NOTICE
+
+            if (data.notice) {
+
+                details.push("");
+
+                details.push(data.notice);
+
+            }
+
+
+            return details.join("\n");
+
+        }
+
+
+
+        // DISPLAY BACKEND RESULT
+
+        function displayURLResult(data) {
+
+            const details = getSecurityDetails(data);
+
+
+            // FAKE / UNSAFE RESULT
+
+            if (data.classification === "HIGH_RISK") {
+
+                showHighRisk(
+
+                    "FAKE / UNSAFE WEBSITE DETECTED",
+
+                    "Warning! Cyber Shield AI detected suspicious website characteristics.\n\n" +
+
+                    "Website: " + data.url +
+
+                    "\n\nRisk Level: " + data.risk_level +
+
+                    "\n\n" + details
+
+                );
+
+                return true;
+
+            }
+
+
+            // SAFE RESULT
+
+            else if (
+                data.classification === "NO_KNOWN_THREATS"
+            ) {
+
+                // BOTH SECURITY CHECKS MUST BE COMPLETED
+                // BEFORE SHOWING THE SAFE RESULT.
+
+                if (
+
+                    data.gemini?.status !== "checked" ||
+
+                    data.openphish?.status !== "checked"
+
+                ) {
+
+                    showScanError(
+
+                        "SCAN INCOMPLETE",
+
+                        "The required Gemini AI and OpenPhish security checks did not both complete. This website cannot be marked SAFE."
+
+                    );
+
+                    return false;
+
+                }
+
+
+                showSafe(
+
+                    "SAFE - NO KNOWN THREATS FOUND",
+
+                    "Website: " + data.url +
+
+                    "\n\nRisk Level: " + data.risk_level +
+
+                    "\n\n" + details
+
+                );
+
+                return true;
+
+            }
+
+
+            // UNKNOWN CLASSIFICATION
+
+            else {
+
+                showScanError(
+
+                    "SCAN INCOMPLETE",
+
+                    "The scanner could not determine a valid security result. Please try again."
+
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+
+        // DISPLAY SAFE RESULT
+
+        function showSafe(title, message) {
+
+            const resultBox =
+                document.getElementById("resultBox");
+
+
+            document.getElementById("resultTitle").textContent =
+                title;
+
+
+            const resultMessage =
+                document.getElementById("resultMessage");
+
+
+            resultMessage.textContent = message;
+
+            resultMessage.style.whiteSpace =
+                "pre-line";
+
+
+            document.getElementById("safeButton").className =
+                "url-status-button active-safe";
+
+
+            document.getElementById("highRiskButton").className =
+                "url-status-button";
+
+
+            resultBox.className =
+                "result-box low-result";
+
+        }
+
+
+
+        // DISPLAY FAKE / UNSAFE RESULT
+
+        function showHighRisk(title, message) {
+
+            const resultBox =
+                document.getElementById("resultBox");
+
+
+            document.getElementById("resultTitle").textContent =
+                title;
+
+
+            const resultMessage =
+                document.getElementById("resultMessage");
+
+
+            resultMessage.textContent = message;
+
+            resultMessage.style.whiteSpace =
+                "pre-line";
+
+
+            document.getElementById("highRiskButton").className =
+                "url-status-button active-danger";
+
+
+            document.getElementById("safeButton").className =
+                "url-status-button";
+
+
+            resultBox.className =
+                "result-box high-result";
+
+        }
+
+
+
+        // DISPLAY TECHNICAL ERROR
+        // Does not activate SAFE or FAKE / UNSAFE buttons.
+
+        function showScanError(title, message) {
+
+            resetResultButtons();
+
+
+            const resultBox =
+                document.getElementById("resultBox");
+
+
+            document.getElementById("resultTitle").textContent =
+                title;
+
+
+            const resultMessage =
+                document.getElementById("resultMessage");
+
+
+            resultMessage.textContent = message;
+
+            resultMessage.style.whiteSpace =
+                "pre-line";
+
+
+            resultBox.className =
+                "result-box";
+
+        }
+
+
+
+        // SAVE URL SCAN TO HISTORY
+
+        function saveURLHistory(content, status) {
+
+            let history = [];
+
+
+            try {
+
+                history = JSON.parse(
+
+                    localStorage.getItem(
+                        "cyberShieldHistory"
+                    ) || "[]"
+
+                );
+
+
+                if (!Array.isArray(history)) {
+
+                    history = [];
+
+                }
+
+            }
+
+
+            catch (error) {
+
+                history = [];
+
+            }
+
+
+            const record = {
+
+                date: new Date().toLocaleString(),
+
+                type: "URL",
+
+                content: content,
+
+                status: status
+
+            };
+
+
+            history.unshift(record);
+
+
+            // KEEP LATEST 500 RECORDS
+
+            history = history.slice(0, 500);
+
+
+            try {
+
+                localStorage.setItem(
+
+                    "cyberShieldHistory",
+
+                    JSON.stringify(history)
+
+                );
+
+            }
+
+
+            catch (error) {
+
+                console.error(
+
+                    "Could not save URL history:",
+
+                    error
+
+                );
+
+            }
+
+        }
+
+
+
+        // PWA SERVICE WORKER
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register(
+
+                    "./service-worker.js"
+
+                ).catch(error => {
+
+                    console.error(
+
+                        "Service worker registration failed:",
+
+                        error
+
+                    );
+
+                });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+
+

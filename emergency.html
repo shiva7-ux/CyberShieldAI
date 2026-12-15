@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+
+    <title>Emergency Help - Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+
+        .emergency-container {
+            width: 100%;
+            max-width: 950px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        /* CENTERED MAIN HEADING */
+
+        .emergency-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto 30px;
+            box-sizing: border-box;
+        }
+
+        .emergency-icon {
+            font-size: 65px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .emergency-heading h1 {
+            color: #FF5252;
+            font-size: 32px;
+            margin: 0 auto 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .emergency-heading h2 {
+            color: #FFD700;
+            font-size: 20px;
+            margin: 0 auto 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .emergency-heading p {
+            color: #C5D8F5;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* CENTERED NATIONAL HELPLINE CARD */
+
+        .helpline-card {
+            background: linear-gradient(145deg, #651E2A, #321323);
+            border: 2px solid #FF5252;
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            margin: 0 auto 25px;
+            width: 100%;
+            box-sizing: border-box;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .helpline-card h2 {
+            color: white;
+            font-size: 20px;
+            margin: 0 auto 12px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .helpline-number {
+            color: #FFD700;
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px auto;
+            width: 100%;
+            text-align: center;
+        }
+
+        .helpline-card p {
+            color: #FFE6E6;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .call-button {
+            display: inline-block;
+            margin: 18px auto 0;
+            padding: 14px 30px;
+            background: #00A86B;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .call-button:hover {
+            background: #008F5B;
+        }
+
+        /* PHYSICAL EMERGENCY */
+
+        .physical-emergency {
+            background: linear-gradient(145deg, #8B0000, #4A0000);
+            border: 2px solid #FF5252;
+            border-radius: 14px;
+            padding: 23px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .physical-emergency h3 {
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+
+        .physical-emergency p {
+            color: white;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .physical-emergency a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 28px;
+            background: #FF5252;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* REPORT CARD */
+
+        .report-card {
+            background: linear-gradient(145deg, #12345A, #0B2140);
+            border: 1px solid #00D9FF;
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .report-card h3 {
+            color: #00E5FF;
+            font-size: 21px;
+            margin-bottom: 13px;
+        }
+
+        .report-card p {
+            color: #D1E5F8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .portal-button {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 13px 22px;
+            background: #007BFF;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* EMERGENCY STEPS */
+
+        .steps-card {
+            background: #12345A;
+            border-left: 4px solid #FFD700;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .steps-card h3 {
+            color: #FFD700;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            min-width: 32px;
+            height: 32px;
+            background: #007BFF;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step-text h4 {
+            color: #00E5FF;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .step-text p {
+            color: white;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* IMPORTANT WARNING */
+
+        .warning-card {
+            background: #604000;
+            border: 1px solid #FFD700;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .warning-card h3 {
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+
+        .warning-card ul {
+            color: white;
+            padding-left: 22px;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* QUICK RESPONSE CHECKLIST */
+
+        .response-card {
+            background: #12345A;
+            border: 1px solid #00D9FF;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .response-card h3 {
+            color: #00E5FF;
+            margin-bottom: 15px;
+        }
+
+        .response-card p {
+            color: #D1E5F8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .response-list {
+            color: white;
+            padding-left: 22px;
+            font-size: 14px;
+            line-height: 2;
+            margin-top: 12px;
+        }
+
+        .copy-button {
+            margin-top: 17px;
+            padding: 12px 20px;
+            background: #00897B;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .copy-button:hover {
+            background: #00695C;
+        }
+
+        /* BACK BUTTON */
+
+        .emergency-back {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .emergency-back a {
+            display: inline-block;
+            text-decoration: none;
+            background: #00897B;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        /* COMMON FOOTER DESIGN */
+
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media(max-width:600px) {
+
+            .emergency-container {
+                padding: 22px 14px;
+            }
+
+            .emergency-heading h1 {
+                font-size: 27px;
+            }
+
+            .emergency-heading h2 {
+                font-size: 19px;
+            }
+
+            .helpline-number {
+                font-size: 40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="emergency-container">
+
+        <!-- CENTERED HEADING -->
+
+        <section class="emergency-heading">
+
+            <div class="emergency-icon">🚨</div>
+
+            <h1>CYBER EMERGENCY HELP</h1>
+
+            <h2>Act Quickly – Report Cybercrime</h2>
+
+            <p>
+                If you experience online fraud, phishing,
+                identity theft or cyber harassment,
+                follow these important steps.
+            </p>
+
+        </section>
+
+        <!-- NATIONAL HELPLINE -->
+
+        <section class="helpline-card">
+
+            <h2>National Cyber Crime Helpline</h2>
+
+            <div class="helpline-number">1930</div>
+
+            <p>
+                Call 1930 promptly to report financial cyber fraud
+                in India. Follow the operator's instructions and
+                keep your transaction details ready.
+            </p>
+
+            <a href="tel:1930" class="call-button">
+                📞 CALL 1930
+            </a>
+
+        </section>
+
+        <!-- PHYSICAL EMERGENCY -->
+
+        <section class="physical-emergency">
+
+            <h3>🚨 Immediate Physical Danger?</h3>
+
+            <p>
+                If someone is threatening you, you are in immediate
+                physical danger, or urgent police assistance is needed,
+                contact India's emergency response number 112.
+            </p>
+
+            <a href="tel:112">
+                📞 CALL 112
+            </a>
+
+        </section>
+
+        <!-- OFFICIAL REPORTING PORTAL -->
+
+        <section class="report-card">
+
+            <h3>🌐 Report Cybercrime Online</h3>
+
+            <p>
+                Use the Government of India's National Cyber Crime
+                Reporting Portal to submit a cybercrime complaint.
+
+                <br><br>
+
+                Keep screenshots, transaction information and
+                other supporting evidence ready before submitting
+                your complaint.
+            </p>
+
+            <a
+                href="https://cybercrime.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="portal-button">
+
+                OPEN OFFICIAL PORTAL ↗
+
+            </a>
+
+        </section>
+
+        <!-- WHAT TO DO -->
+
+        <section class="steps-card">
+
+            <h3>🛡️ What Should You Do After Online Fraud?</h3>
+
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    <h4>Contact Your Bank Immediately</h4>
+                    <p>
+                        Contact your bank using its official
+                        customer-care number or application.
+                        Ask about blocking further unauthorised transactions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    <h4>Call Cybercrime Helpline 1930</h4>
+                    <p>
+                        Report financial cyber fraud as soon as possible.
+                        Keep your transaction reference number and other
+                        relevant details ready.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    <h4>Submit an Online Complaint</h4>
+                    <p>
+                        Visit cybercrime.gov.in and submit the complaint
+                        with accurate information. Follow the portal's
+                        instructions and save your acknowledgement number.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div class="step-text">
+                    <h4>Save Evidence</h4>
+                    <p>
+                        Keep screenshots, SMS messages, phone numbers,
+                        website addresses, payment receipts and complaint
+                        acknowledgement details.
+                    </p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">5</div>
+                <div class="step-text">
+                    <h4>Secure Your Accounts</h4>
+                    <p>
+                        Change compromised passwords from a trusted device,
+                        enable two-factor authentication and contact the
+                        relevant service provider.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STUDENT SAFETY -->
+
+        <section class="warning-card">
+
+            <h3>⚠️ Important Instructions for Students</h3>
+
+            <ul>
+                <li>Inform your parents or teachers immediately.</li>
+                <li>Never hide an online fraud incident.</li>
+                <li>Do not send more money to someone promising a refund.</li>
+                <li>Never share OTPs, passwords or UPI PINs.</li>
+                <li>Do not delete important evidence before saving it.</li>
+                <li>Do not confront or threaten suspected cybercriminals.</li>
+                <li>Do not install unknown apps at the request of strangers.</li>
+            </ul>
+
+        </section>
+
+        <!-- QUICK RESPONSE CHECKLIST -->
+
+        <section class="response-card">
+
+            <h3>📋 Emergency Response Checklist</h3>
+
+            <p>
+                Remember these important actions if you become a victim
+                of online fraud.
+            </p>
+
+            <ul class="response-list">
+                <li>Inform parents or a trusted adult.</li>
+                <li>Contact your bank immediately.</li>
+                <li>Call 1930 for financial cyber fraud.</li>
+                <li>Report the incident at cybercrime.gov.in.</li>
+                <li>Save screenshots and transaction details.</li>
+                <li>Change compromised passwords.</li>
+            </ul>
+
+            <button
+                type="button"
+                class="copy-button"
+                onclick="copyEmergencyChecklist()">
+
+                📋 COPY CHECKLIST
+
+            </button>
+
+        </section>
+
+        <!-- BACK BUTTON -->
+
+        <div class="emergency-back">
+
+            <a href="home.html">
+                ← BACK TO DASHBOARD
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- COMMON FOOTER -->
+
+    <footer>
+
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+
+    </footer>
+
+    <!-- COPY CHECKLIST JAVASCRIPT -->
+
+    <script>
+
+        function copyEmergencyChecklist() {
+
+            const checklist = `CYBER SHIELD AI - EMERGENCY RESPONSE CHECKLIST
+
+1. Inform parents or a trusted adult.
+2. Contact your bank immediately.
+3. Call 1930 for financial cyber fraud.
+4. Report at https://cybercrime.gov.in/
+5. Save screenshots and transaction details.
+6. Change compromised passwords.
+
+Remember: Never share OTP, UPI PIN or passwords.
+
+For immediate physical danger, call 112.`;
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                navigator.clipboard.writeText(checklist)
+
+                    .then(() => {
+                        alert("Emergency checklist copied successfully!");
+                    })
+
+                    .catch(() => {
+                        alert("Unable to copy. Please copy the checklist manually.");
+                    });
+
+            }
+
+            else {
+
+                alert(
+                    "Clipboard access is unavailable. Please use the displayed emergency instructions."
+                );
+
+            }
+
+        }
+
+    </script>
+
+    <!-- PWA SERVICE WORKER REGISTRATION -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(registration => {
+
+                        console.log(
+                            "Cyber Shield AI PWA registered:",
+                            registration.scope
+                        );
+
+                    })
+
+                    .catch(error => {
+
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+
+
+
+

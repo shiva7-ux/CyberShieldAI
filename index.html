@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07152e">
+
+    <meta name="description"
+          content="Cyber Shield AI - Intelligent Mobile Cyber Attack Detection System">
+
+    <title>Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        /* COMMON FOOTER DESIGN - SAME AS EMERGENCY PAGE */
+
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+        <div class="shield-icon">
+            🛡️
+        </div>
+
+        <h1>CYBER SHIELD AI</h1>
+
+        <h2>
+            Intelligent Mobile Cyber Attack
+            Detection System
+        </h2>
+
+        <p class="description">
+            Your Digital World, Our Protection.
+            Detect suspicious links, QR codes
+            and scam messages using AI.
+        </p>
+
+        <div class="security-status">
+            <span class="status-dot"></span>
+            YOUR DIGITAL SAFETY STARTS HERE
+        </div>
+
+        <button class="start-button"
+                onclick="startProtection()">
+            START PROTECTION
+            <span>➜</span>
+        </button>
+
+        <p class="small-text">
+            Stay Alert • Stay Safe • Stay Protected
+        </p>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+    </footer>
+
+    <script>
+        function startProtection() {
+            window.location.href = "home.html";
+        }
+
+        // Register PWA service worker
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register(
+                    "service-worker.js"
+                );
+            });
+        }
+    </script>
+
+</body>
+</html>
+

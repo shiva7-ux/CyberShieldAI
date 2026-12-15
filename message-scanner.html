@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07152e">
+    <meta name="description" content="Cyber Shield AI - SMS and Message Scam Scanner">
+
+    <title>Message Scam Scanner - Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        /* MAIN CONTAINER */
+        .message-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        /* PAGE HEADING */
+        .message-heading {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center !important;
+            justify-content: center;
+            width: 100%;
+            text-align: center !important;
+            margin: 0 auto 30px;
+        }
+
+        .message-icon {
+            font-size: 65px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 15px #00D9FF);
+        }
+
+        .message-heading h1 {
+            color: #00E5FF;
+            font-size: 32px;
+            margin: 0 auto 12px;
+            text-align: center !important;
+            width: 100%;
+        }
+
+        .message-heading h2 {
+            color: #FFD700;
+            font-size: 21px;
+            line-height: 1.5;
+            margin: 0 auto 12px;
+            text-align: center !important;
+            width: 100%;
+        }
+
+        .message-heading p {
+            color: #C5D8F5;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center !important;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* INPUT CARD */
+        .message-card {
+            background: linear-gradient(145deg, #12345A, #0B2140);
+            border: 1px solid #00D9FF;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 22px #00000055;
+        }
+
+        .message-card h3 {
+            color: #00E5FF;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .message-card label {
+            display: block;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .message-card textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 15px;
+            border-radius: 9px;
+            border: 2px solid #315C83;
+            outline: none;
+            resize: vertical;
+            background: #07152E;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            box-sizing: border-box;
+        }
+
+        .message-card textarea:focus {
+            border-color: #00E5FF;
+            box-shadow: 0 0 10px #00D9FF44;
+        }
+
+        .message-card textarea::placeholder {
+            color: #8FA9C5;
+        }
+
+        /* BUTTONS */
+        .message-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .message-scan-button,
+        .message-clear-button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .message-scan-button {
+            background: linear-gradient(90deg, #00BFFF, #007BFF);
+        }
+
+        .message-clear-button {
+            background: #546E7A;
+        }
+
+        .message-scan-button:hover,
+        .message-clear-button:hover {
+            transform: scale(1.02);
+        }
+
+        .message-scan-button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message-note {
+            text-align: center;
+            color: #A9C8E8;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* RESULT BOX */
+        .message-result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            text-align: center;
+            border-radius: 12px;
+            background: #07152E;
+            border: 1px solid #315C83;
+        }
+
+        .message-result h3 {
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .message-result p {
+            color: #D1E5F8;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .message-result ul {
+            text-align: left;
+            color: #D1E5F8;
+            font-size: 13px;
+            line-height: 1.7;
+            padding-left: 22px;
+            margin-top: 12px;
+        }
+
+        .message-result.safe {
+            border-color: #00FF88;
+        }
+
+        .message-result.safe h3 {
+            color: #00FF88;
+        }
+
+        .message-result.warning {
+            border-color: #FF9800;
+        }
+
+        .message-result.warning h3 {
+            color: #FF9800;
+        }
+
+        .message-result.danger {
+            border-color: #FF5252;
+        }
+
+        .message-result.danger h3 {
+            color: #FF5252;
+        }
+
+        /* SAFETY INFORMATION */
+        .message-safety {
+            margin-top: 30px;
+            padding: 20px;
+            background: #12345A;
+            border-left: 4px solid #FFD700;
+            border-radius: 10px;
+        }
+
+        .message-safety h3 {
+            color: #FFD700;
+            margin-bottom: 12px;
+        }
+
+        .message-safety ul {
+            padding-left: 22px;
+            color: white;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* BACK BUTTON */
+        .message-back {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        .message-back a {
+            display: inline-block;
+            text-decoration: none;
+            background: #00897B;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .message-back a:hover {
+            background: #00A896;
+        }
+
+        /* COMMON FOOTER DESIGN - SAME AS EMERGENCY PAGE */
+        footer {
+            background: #07152e;
+            text-align: center;
+            padding: 22px 15px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .message-container {
+                padding: 22px 14px;
+            }
+
+            .message-heading h1 {
+                font-size: 27px;
+            }
+
+            .message-heading h2 {
+                font-size: 18px;
+                padding: 0 5px;
+            }
+
+            .message-card {
+                padding: 18px;
+            }
+
+            .message-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* FORCE ALL HEADING CONTENT TO PAGE CENTER */
+        .message-heading {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+            text-align: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        .message-heading h1,
+        .message-heading h2,
+        .message-heading p {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="message-container">
+
+        <!-- PAGE HEADING -->
+        <section class="message-heading">
+
+            <div class="message-icon">💬</div>
+
+            <h1>MESSAGE SCAM SCANNER</h1>
+
+            <h2>Intelligent SMS &amp; WhatsApp Security Checker</h2>
+
+            <p>
+                Check suspicious messages before clicking links
+                or sharing personal information.
+            </p>
+
+        </section>
+
+        <!-- MESSAGE INPUT -->
+        <section class="message-card">
+
+            <h3>🔍 Scan Your Message</h3>
+
+            <label for="messageInput">
+                Paste SMS or WhatsApp message here
+            </label>
+
+            <textarea
+                id="messageInput"
+                placeholder="Example: Congratulations! You have won a prize. Click here to claim your reward..."></textarea>
+
+            <div class="message-buttons">
+
+                <button
+                    type="button"
+                    class="message-scan-button"
+                    id="scanButton"
+                    onclick="scanMessage()">
+                    🛡️ SCAN MESSAGE
+                </button>
+
+                <button
+                    type="button"
+                    class="message-clear-button"
+                    onclick="clearMessage()">
+                    CLEAR
+                </button>
+
+            </div>
+
+            <p class="message-note">
+                Never share OTP, UPI PIN or passwords.
+            </p>
+
+            <div
+                id="messageResult"
+                class="message-result"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+        <!-- SAFETY INFORMATION -->
+        <section class="message-safety">
+
+            <h3>💡 Common Message Scam Warnings</h3>
+
+            <ul>
+                <li>Fake lottery and prize-winning messages.</li>
+                <li>Unknown links asking you to click immediately.</li>
+                <li>Messages asking for OTP or UPI PIN.</li>
+                <li>Fake bank account blocking alerts.</li>
+                <li>Fraudulent job and investment offers.</li>
+                <li>Messages asking you to install unknown applications.</li>
+            </ul>
+
+        </section>
+
+        <!-- BACK BUTTON -->
+        <div class="message-back">
+            <a href="home.html">← BACK TO DASHBOARD</a>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const messageInput = document.getElementById("messageInput");
+        const messageResult = document.getElementById("messageResult");
+        const scanButton = document.getElementById("scanButton");
+
+        // BACKEND API ADDRESS
+        const API_URL = "http://127.0.0.1:8000/analyze-message";
+
+
+        // SAVE SCAN TO HISTORY
+        function saveScan(content, status) {
+
+            try {
+
+                let history = JSON.parse(
+                    localStorage.getItem("cyberShieldHistory") || "[]"
+                );
+
+                if (!Array.isArray(history)) {
+                    history = [];
+                }
+
+                const record = {
+                    date: new Date().toLocaleString(),
+                    type: "Message",
+                    content: content,
+                    status: status
+                };
+
+                history.unshift(record);
+                history = history.slice(0, 500);
+
+                localStorage.setItem(
+                    "cyberShieldHistory",
+                    JSON.stringify(history)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                console.error("History saving error:", error);
+                return false;
+
+            }
+        }
+
+
+        // DISPLAY RESULT SAFELY
+        function displayResult(data, message) {
+
+            const isSpam = data.classification === "SPAM";
+
+            const cssClass = isSpam ? "danger" : "warning";
+
+            const icon = isSpam ? "🚨" : "🔎";
+
+            const title = isSpam
+                ? "HIGH RISK MESSAGE - AI DETECTED SPAM"
+                : "MESSAGE NOT FLAGGED AS SPAM";
+
+            const saved = saveScan(
+                message,
+                isSpam ? "High Risk" : "Not Flagged"
+            );
+
+            messageResult.innerHTML = "";
+            messageResult.className = "message-result " + cssClass;
+
+            // HEADING
+            const heading = document.createElement("h3");
+            heading.textContent = icon + " " + title;
+
+            // CLASSIFICATION
+            const classification = document.createElement("p");
+            classification.textContent =
+                "AI Classification: " + data.classification;
+
+            // RISK LEVEL
+            const risk = document.createElement("p");
+            risk.textContent =
+                "Risk Level: " + data.risk_level;
+
+            // MODEL SCORE
+            const score = document.createElement("p");
+            score.textContent =
+                "AI Model Score: " + data.model_score_percent + "%";
+
+            // REASONS
+            const reasonHeading = document.createElement("p");
+            reasonHeading.style.fontWeight = "bold";
+            reasonHeading.style.marginTop = "15px";
+            reasonHeading.textContent = "Detection Details:";
+
+            const reasonsList = document.createElement("ul");
+
+            if (Array.isArray(data.reasons)) {
+
+                data.reasons.forEach(reason => {
+
+                    const item = document.createElement("li");
+                    item.textContent = reason;
+                    reasonsList.appendChild(item);
+
+                });
+
+            }
+
+            // RECOMMENDATION
+            const recommendationHeading = document.createElement("p");
+            recommendationHeading.style.fontWeight = "bold";
+            recommendationHeading.style.marginTop = "15px";
+            recommendationHeading.textContent = "Safety Recommendation:";
+
+            const recommendation = document.createElement("p");
+            recommendation.textContent = data.recommendation;
+
+            // AI LIMITATION NOTICE
+            const notice = document.createElement("p");
+            notice.style.color = "#FFD700";
+            notice.style.fontSize = "12px";
+            notice.style.marginTop = "15px";
+            notice.textContent = data.notice;
+
+            // HISTORY STATUS
+            const historyMessage = document.createElement("p");
+            historyMessage.style.marginTop = "15px";
+            historyMessage.style.fontSize = "12px";
+
+            historyMessage.textContent = saved
+                ? "✓ Scan saved successfully in History."
+                : "⚠ Scan completed, but could not save in History.";
+
+            // ADD ELEMENTS
+            messageResult.appendChild(heading);
+            messageResult.appendChild(classification);
+            messageResult.appendChild(risk);
+            messageResult.appendChild(score);
+            messageResult.appendChild(reasonHeading);
+
+            if (reasonsList.children.length > 0) {
+                messageResult.appendChild(reasonsList);
+            }
+
+            messageResult.appendChild(recommendationHeading);
+            messageResult.appendChild(recommendation);
+            messageResult.appendChild(notice);
+            messageResult.appendChild(historyMessage);
+
+            messageResult.style.display = "block";
+        }
+
+
+        // SCAN MESSAGE USING AI BACKEND
+        async function scanMessage() {
+
+            const message = messageInput.value.trim();
+
+            if (message === "") {
+                alert("Please enter a message to scan.");
+                messageInput.focus();
+                return;
+            }
+
+            if (message.length > 2000) {
+                alert("Please enter a message with no more than 2000 characters.");
+                return;
+            }
+
+            scanButton.disabled = true;
+            scanButton.textContent = "⏳ ANALYSING MESSAGE...";
+
+            messageResult.innerHTML = "";
+            messageResult.className = "message-result";
+            messageResult.style.display = "none";
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: message
+                    })
+
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Backend returned HTTP " + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                if (
+                    data.status !== "success" ||
+                    !data.classification ||
+                    typeof data.model_score_percent !== "number"
+                ) {
+                    throw new Error(
+                        data.message || "Invalid AI response."
+                    );
+                }
+
+                displayResult(data, message);
+
+            } catch (error) {
+
+                console.error("AI scanning error:", error);
+
+                messageResult.innerHTML = "";
+                messageResult.className = "message-result warning";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "⚠️ AI CONNECTION ERROR";
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent =
+                    "Unable to connect to the Cyber Shield AI backend. " +
+                    "Please check whether the Python backend is running.";
+
+                const details = document.createElement("p");
+                details.style.fontSize = "12px";
+                details.textContent =
+                    "Technical detail: " + error.message;
+
+                messageResult.appendChild(heading);
+                messageResult.appendChild(paragraph);
+                messageResult.appendChild(details);
+
+                messageResult.style.display = "block";
+
+            } finally {
+
+                scanButton.disabled = false;
+                scanButton.textContent = "🛡️ SCAN MESSAGE";
+
+            }
+        }
+
+
+        // CLEAR MESSAGE
+        function clearMessage() {
+
+            messageInput.value = "";
+            messageResult.innerHTML = "";
+            messageResult.className = "message-result";
+            messageResult.style.display = "none";
+
+            messageInput.focus();
+
+        }
+
+
+        // PWA SERVICE WORKER
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function() {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(function(registration) {
+                        console.log(
+                            "Cyber Shield AI PWA registered:",
+                            registration.scope
+                        );
+                    })
+
+                    .catch(function(error) {
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+

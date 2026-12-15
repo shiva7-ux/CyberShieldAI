@@ -1,0 +1,919 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Safety Scanner - Cyber Shield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#07152e">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+
+        /* PAGE LAYOUT */
+
+        html, body {
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .qr-page {
+            width: 100%;
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 20px;
+            box-sizing: border-box;
+            flex: 1;
+        }
+
+        .qr-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .qr-heading h1 {
+            color: #00E5FF;
+            margin-bottom: 10px;
+        }
+
+        .qr-heading p {
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .qr-card {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(0,217,255,0.4);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .qr-card h2 {
+            color: #00E5FF;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* FORCE QR CARD HEADINGS TO CENTER */
+
+        .qr-card > h2 {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
+            margin: 0 auto 15px auto !important;
+            padding: 0 !important;
+            box-sizing: border-box;
+            float: none !important;
+        }
+
+        .qr-instructions {
+            color: #ffffff;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        #reader {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        #reader video {
+            border-radius: 12px;
+        }
+
+        .qr-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .qr-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 13px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        .start-qr {
+            background: #00D9FF;
+            color: #061329;
+        }
+
+        .stop-qr {
+            background: #ff5252;
+            color: white;
+        }
+
+        .qr-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .qr-result {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(0,217,255,0.3);
+        }
+
+        .qr-result h3 {
+            color: #00E5FF;
+            margin-bottom: 10px;
+        }
+
+        #qrText {
+            width: 100%;
+            min-height: 75px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #00D9FF;
+            background: #ffffff;
+            color: #111111;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        .qr-status {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+            text-align: center;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .qr-warning {
+            display: block;
+            background: rgba(255,193,7,0.15);
+            border: 1px solid #FFC107;
+            color: #FFE082;
+        }
+
+        .qr-danger {
+            display: block;
+            background: rgba(255,82,82,0.15);
+            border: 1px solid #ff5252;
+            color: #ff8a80;
+        }
+
+        .qr-info {
+            display: block;
+            background: rgba(0,217,255,0.12);
+            border: 1px solid #00D9FF;
+            color: #80DEEA;
+        }
+
+        .qr-note {
+            text-align: center;
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .qr-back {
+            display: block;
+            width: fit-content;
+            margin: 25px auto;
+            padding: 12px 25px;
+            background: #00897B;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+
+            .qr-page {
+                padding: 12px;
+                margin: 15px auto;
+            }
+
+            .qr-card {
+                padding: 16px;
+            }
+
+            .qr-buttons {
+                flex-direction: column;
+            }
+
+            .qr-btn {
+                width: 100%;
+            }
+        }
+
+        /* FOOTER - CENTERED AT BOTTOM */
+
+        footer {
+            width: 100%;
+            margin-top: auto;
+            background: #07152e;
+            text-align: center;
+            padding: 22px 25px;
+            border-top: 1px solid #00D9FF;
+            color: #C5D8F5;
+            box-sizing: border-box;
+        }
+
+        footer .school-name {
+            color: #00E5FF;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        footer .project-credit {
+            color: #C5D8F5;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+
+            footer {
+                padding: 18px 15px;
+            }
+
+            footer .school-name {
+                font-size: 14px;
+            }
+
+            footer .project-credit {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="qr-page">
+
+        <section class="qr-heading">
+            <h1>📷 QR CODE SAFETY SCANNER</h1>
+            <p>
+                Scan a QR code to read its contents and inspect any
+                website link before opening it.
+            </p>
+        </section>
+
+        <section class="qr-card">
+
+            <h2>🔍 Scan QR Code</h2>
+
+            <p class="qr-instructions">
+                Click Start Camera and point your phone camera
+                towards the QR code.
+            </p>
+
+            <div id="reader"></div>
+
+            <div class="qr-buttons">
+
+                <button class="qr-btn start-qr"
+                        id="startButton"
+                        onclick="startScanner()">
+                    📷 Start Camera
+                </button>
+
+                <button class="qr-btn stop-qr"
+                        id="stopButton"
+                        onclick="stopScanner()"
+                        disabled>
+                    ⏹ Stop Camera
+                </button>
+
+            </div>
+
+            <p class="qr-note" id="cameraMessage">
+                Camera permission is required to scan QR codes.
+            </p>
+
+        </section>
+
+        <section class="qr-card">
+
+            <h2>📄 Scanned QR Information</h2>
+
+            <p class="qr-instructions">
+                The scanned QR code content will appear below.
+            </p>
+
+            <div class="qr-result" id="qrResult">
+
+                <h3>QR Code Content</h3>
+
+                <textarea id="qrText" readonly
+                    placeholder="Scanned QR content will appear here..."></textarea>
+
+                <div id="qrStatus" class="qr-status"></div>
+
+            </div>
+
+            <div class="qr-note">
+                <strong>Safety Reminder:</strong>
+                Do not open unknown links, enter passwords,
+                or share OTPs from suspicious QR codes.
+            </div>
+
+        </section>
+
+        <a href="home.html" class="qr-back">
+            ⬅ Back to Dashboard
+        </a>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="school-name">
+            KRISHNAVENI CONCEPT SCHOOL, TANDUR
+        </div>
+
+        <div class="project-credit">
+            Project designed by Hare Krishna, Grade 8
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        // BACKEND CONNECTION
+
+        const API_URL = "http://127.0.0.1:8000/analyze-url";
+
+        let qrScanner = null;
+        let scannerRunning = false;
+        let scanAlreadyProcessed = false;
+
+        const startButton =
+            document.getElementById("startButton");
+
+        const stopButton =
+            document.getElementById("stopButton");
+
+        const cameraMessage =
+            document.getElementById("cameraMessage");
+
+        const qrResult =
+            document.getElementById("qrResult");
+
+        const qrText =
+            document.getElementById("qrText");
+
+        const statusBox =
+            document.getElementById("qrStatus");
+
+
+        // START CAMERA
+
+        async function startScanner() {
+
+            if (scannerRunning) return;
+
+            if (typeof Html5Qrcode === "undefined") {
+
+                cameraMessage.textContent =
+                    "QR library could not load. Check your internet connection.";
+
+                return;
+            }
+
+            scanAlreadyProcessed = false;
+
+            qrResult.style.display = "none";
+
+            startButton.disabled = true;
+
+            cameraMessage.textContent = "Starting camera...";
+
+            try {
+
+                qrScanner = new Html5Qrcode("reader");
+
+                await qrScanner.start(
+                    { facingMode: "environment" },
+                    {
+                        fps: 10,
+                        qrbox: { width: 230, height: 230 }
+                    },
+                    onScanSuccess,
+                    function () {}
+                );
+
+                scannerRunning = true;
+
+                stopButton.disabled = false;
+
+                cameraMessage.textContent =
+                    "Camera is active. Position the QR code inside the scanning area.";
+
+            }
+
+            catch (error) {
+
+                scannerRunning = false;
+
+                startButton.disabled = false;
+
+                stopButton.disabled = true;
+
+                cameraMessage.textContent =
+                    "Unable to start camera. Allow camera permission and use HTTPS or localhost.";
+
+                console.error("Camera error:", error);
+
+            }
+
+        }
+
+
+        // STOP CAMERA
+
+        async function stopScanner() {
+
+            if (!qrScanner || !scannerRunning) return;
+
+            try {
+
+                await qrScanner.stop();
+
+                scannerRunning = false;
+
+                startButton.disabled = false;
+
+                stopButton.disabled = true;
+
+                cameraMessage.textContent = "Camera stopped.";
+
+            }
+
+            catch (error) {
+
+                console.error("Camera stop error:", error);
+
+                cameraMessage.textContent =
+                    "Unable to stop camera properly. Please try again.";
+
+            }
+
+        }
+
+
+        // QR SCAN SUCCESS
+
+        async function onScanSuccess(decodedText) {
+
+            if (!decodedText || scanAlreadyProcessed) return;
+
+            scanAlreadyProcessed = true;
+
+            qrResult.style.display = "block";
+
+            qrText.value = decodedText;
+
+            await stopScanner();
+
+            await checkQRContent(decodedText);
+
+        }
+
+
+        // DISPLAY STATUS
+
+        function showStatus(message, type) {
+
+            statusBox.className = "qr-status " + type;
+
+            statusBox.textContent = message;
+
+        }
+
+
+        // SAVE HISTORY
+
+        function saveQRHistory(content, riskStatus) {
+
+            let history = [];
+
+            try {
+
+                history = JSON.parse(
+                    localStorage.getItem("cyberShieldHistory") || "[]"
+                );
+
+                if (!Array.isArray(history)) {
+                    history = [];
+                }
+
+            }
+
+            catch (error) {
+
+                history = [];
+
+            }
+
+            const record = {
+
+                date: new Date().toLocaleString(),
+
+                type: "QR",
+
+                content: content,
+
+                status: riskStatus
+
+            };
+
+            history.unshift(record);
+
+            history = history.slice(0, 500);
+
+            try {
+
+                localStorage.setItem(
+                    "cyberShieldHistory",
+                    JSON.stringify(history)
+                );
+
+            }
+
+            catch (error) {
+
+                console.error("Unable to save QR history:", error);
+
+            }
+
+        }
+
+
+        // CHECK QR CONTENT
+
+        async function checkQRContent(content) {
+
+            const trimmedContent = content.trim();
+
+            if (!trimmedContent) {
+
+                showStatus(
+                    "QR code contains empty information.",
+                    "qr-warning"
+                );
+
+                saveQRHistory(content, "Unknown");
+
+                return;
+            }
+
+
+            // CHECK WHETHER CONTENT IS A WEBSITE URL
+
+            let parsedURL;
+
+            try {
+
+                const urlToCheck = /^www\./i.test(trimmedContent)
+                    ? "https://" + trimmedContent
+                    : trimmedContent;
+
+                parsedURL = new URL(urlToCheck);
+
+                if (
+                    !["http:", "https:"].includes(parsedURL.protocol) ||
+                    !parsedURL.hostname.includes(".")
+                ) {
+
+                    throw new Error("Invalid website URL");
+
+                }
+
+            }
+
+            catch (error) {
+
+                if (/^(https?:\/\/|www\.)/i.test(trimmedContent)) {
+
+                    showStatus(
+                        "WARNING: This QR code contains an invalid website link. Do not open it.",
+                        "qr-danger"
+                    );
+
+                    saveQRHistory(content, "High Risk");
+
+                    return;
+
+                }
+
+                showStatus(
+                    "QR code scanned. This is not a standard website URL. Its contents have not been security-verified. Do not follow unknown instructions or share sensitive information.",
+                    "qr-info"
+                );
+
+                saveQRHistory(content, "Unverified");
+
+                return;
+
+            }
+
+
+            // SEND WEBSITE URL TO CYBER SHIELD AI BACKEND
+
+            showStatus(
+                "⏳ Checking this website with Gemini AI and OpenPhish. Please wait...",
+                "qr-info"
+            );
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        url: parsedURL.href
+                    })
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok || data.status !== "success") {
+
+                    throw new Error(
+                        data.detail || data.message ||
+                        "Security analysis could not be completed."
+                    );
+
+                }
+
+
+                displaySecurityResult(data, content);
+
+            }
+
+            catch (error) {
+
+                console.error("QR security analysis error:", error);
+
+                showStatus(
+                    "SCAN INCOMPLETE: The security analysis could not be completed. Do not open this link until it has been independently verified. Backend connection or security service may be unavailable.",
+                    "qr-warning"
+                );
+
+                saveQRHistory(content, "Scan Incomplete");
+
+            }
+
+        }
+
+
+        // DISPLAY BACKEND SECURITY RESULT
+
+        function displaySecurityResult(data, originalContent) {
+
+            const classification = data.classification || "";
+
+            const geminiChecked =
+                data.gemini &&
+                data.gemini.status === "checked";
+
+            const openphishChecked =
+                data.openphish &&
+                data.openphish.status === "checked";
+
+            const openphishListed =
+                data.openphish &&
+                data.openphish.listed === true;
+
+            const geminiSuspicious =
+                data.gemini &&
+                data.gemini.suspicious === true;
+
+            const brandDetected =
+                data.brand_impersonation &&
+                data.brand_impersonation.detected === true;
+
+
+            // HIGH RISK
+
+            if (
+                classification === "HIGH_RISK" ||
+                openphishListed ||
+                geminiSuspicious ||
+                brandDetected
+            ) {
+
+                let message =
+                    "🚨 HIGH RISK WEBSITE DETECTED\n\n";
+
+                message +=
+                    "Risk Level: " +
+                    (data.risk_level || "High Risk") +
+                    "\n\n";
+
+                if (data.reasons && data.reasons.length) {
+
+                    message += "Detection Details:\n";
+
+                    data.reasons.forEach(reason => {
+                        message += "• " + reason + "\n";
+                    });
+
+                }
+
+                if (geminiSuspicious) {
+
+                    message +=
+                        "\nGemini AI: Suspicious website indicators detected.";
+
+                }
+
+                if (openphishListed) {
+
+                    message +=
+                        "\nOpenPhish: This URL is listed as a known phishing URL.";
+
+                }
+
+                if (brandDetected) {
+
+                    message +=
+                        "\nBrand impersonation: " +
+                        (data.brand_impersonation.reason || "Detected");
+
+                }
+
+                message +=
+                    "\n\nRecommendation:\n" +
+                    (data.recommendation ||
+                        "Do not open this website or enter personal information.");
+
+                message +=
+                    "\n\n" +
+                    (data.notice || "");
+
+                showStatus(message, "qr-danger");
+
+                saveQRHistory(originalContent, "High Risk");
+
+                return;
+
+            }
+
+
+            // CHECK FOR INCOMPLETE SECURITY ANALYSIS
+
+            if (
+                classification !== "NO_KNOWN_THREATS" ||
+                !geminiChecked ||
+                !openphishChecked
+            ) {
+
+                showStatus(
+                    "⚠️ SCAN INCOMPLETE\n\nOne or more security checks could not be completed. This website has not been verified as safe. Do not open it until you verify it independently.\n\n" +
+                    (data.recommendation || ""),
+                    "qr-warning"
+                );
+
+                saveQRHistory(originalContent, "Scan Incomplete");
+
+                return;
+
+            }
+
+
+            // NO KNOWN THREATS FOUND
+
+            let message =
+                "✓ NO KNOWN THREATS FOUND\n\n";
+
+            message +=
+                "Website: " + data.url + "\n\n";
+
+            message +=
+                "Risk Level: " +
+                (data.risk_level || "Not flagged") +
+                "\n\n";
+
+            message +=
+                "Gemini AI: Analysis completed\n";
+
+            if (typeof data.gemini.confidence === "number") {
+
+                message +=
+                    "AI Confidence: " +
+                    data.gemini.confidence +
+                    "%\n";
+
+            }
+
+            message +=
+                "OpenPhish: Check completed\n";
+
+            message +=
+                "Known phishing URL: No\n";
+
+            if (data.gemini.reasons && data.gemini.reasons.length) {
+
+                message += "\nAI Analysis Details:\n";
+
+                data.gemini.reasons.forEach(reason => {
+
+                    message += "• " + reason + "\n";
+
+                });
+
+            }
+
+            message +=
+                "\nSafety Recommendation:\n" +
+                (data.recommendation || "");
+
+            message +=
+                "\n\n" +
+                (data.notice || "");
+
+            showStatus(message, "qr-warning");
+
+            saveQRHistory(originalContent, "No Known Threats");
+
+        }
+
+
+        // PWA SERVICE WORKER
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => {
+
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
