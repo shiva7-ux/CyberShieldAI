@@ -3,721 +3,1218 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07152e">
-    <meta name="description" content="Cyber Shield AI - SMS and Message Scam Scanner">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152e">
+<meta name="description" content="Cyber Shield AI - SMS and Message Scam Scanner">
 
-    <title>Message Scam Scanner - Cyber Shield AI</title>
+<title>Message Scam Scanner - Cyber Shield AI</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 
-    <style>
-        /* MAIN CONTAINER */
-        .message-container {
-            width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 30px 20px;
-            box-sizing: border-box;
-        }
+<style>
+* { box-sizing: border-box; }
 
-        /* PAGE HEADING */
-        .message-heading {
-            display: flex !important;
-            flex-direction: column;
-            align-items: center !important;
-            justify-content: center;
-            width: 100%;
-            text-align: center !important;
-            margin: 0 auto 30px;
-        }
+html { min-height: 100%; }
 
-        .message-icon {
-            font-size: 65px;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 0 15px #00D9FF);
-        }
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #07152e;
+    color: white;
+}
 
-        .message-heading h1 {
-            color: #00E5FF;
-            font-size: 32px;
-            margin: 0 auto 12px;
-            text-align: center !important;
-            width: 100%;
-        }
+.message-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    flex: 1 0 auto;
+}
 
-        .message-heading h2 {
-            color: #FFD700;
-            font-size: 21px;
-            line-height: 1.5;
-            margin: 0 auto 12px;
-            text-align: center !important;
-            width: 100%;
-        }
+.message-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 auto 30px !important;
+}
 
-        .message-heading p {
-            color: #C5D8F5;
-            font-size: 14px;
-            line-height: 1.6;
-            text-align: center !important;
-            width: 100%;
-            margin: 0 auto;
-        }
+.message-icon {
+    font-size: 65px;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 15px #00D9FF);
+}
 
-        /* INPUT CARD */
-        .message-card {
-            background: linear-gradient(145deg, #12345A, #0B2140);
-            border: 1px solid #00D9FF;
-            border-radius: 18px;
-            padding: 25px;
-            box-shadow: 0 5px 22px #00000055;
-        }
+.message-heading h1 {
+    color: #00E5FF;
+    font-size: 32px;
+    margin: 0 auto 12px;
+    text-align: center !important;
+    width: 100%;
+}
 
-        .message-card h3 {
-            color: #00E5FF;
-            font-size: 21px;
-            margin-bottom: 20px;
-        }
+.message-heading h2 {
+    color: #FFD700;
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 0 auto 12px;
+    text-align: center !important;
+    width: 100%;
+}
 
-        .message-card label {
-            display: block;
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
+.message-heading p {
+    color: #C5D8F5;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center !important;
+    width: 100%;
+    margin: 0 auto;
+}
 
-        .message-card textarea {
-            width: 100%;
-            min-height: 160px;
-            padding: 15px;
-            border-radius: 9px;
-            border: 2px solid #315C83;
-            outline: none;
-            resize: vertical;
-            background: #07152E;
-            color: white;
-            font-family: Arial, sans-serif;
-            font-size: 15px;
-            line-height: 1.6;
-            box-sizing: border-box;
-        }
+.message-card {
+    background: linear-gradient(145deg, #12345A, #0B2140);
+    border: 1px solid #00D9FF;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 22px #00000055;
+}
 
-        .message-card textarea:focus {
-            border-color: #00E5FF;
-            box-shadow: 0 0 10px #00D9FF44;
-        }
+.message-card h3 {
+    color: #00E5FF;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
 
-        .message-card textarea::placeholder {
-            color: #8FA9C5;
-        }
+.message-card label {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
 
-        /* BUTTONS */
-        .message-buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 18px;
-        }
+.message-card textarea {
+    width: 100%;
+    min-height: 160px;
+    padding: 15px;
+    border-radius: 9px;
+    border: 2px solid #315C83;
+    outline: none;
+    resize: vertical;
+    background: #07152E;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
 
-        .message-scan-button,
-        .message-clear-button {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 9px;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.message-card textarea:focus {
+    border-color: #00E5FF;
+    box-shadow: 0 0 10px #00D9FF44;
+}
 
-        .message-scan-button {
-            background: linear-gradient(90deg, #00BFFF, #007BFF);
-        }
+.message-card textarea::placeholder {
+    color: #8FA9C5;
+}
 
-        .message-clear-button {
-            background: #546E7A;
-        }
+.message-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
 
-        .message-scan-button:hover,
-        .message-clear-button:hover {
-            transform: scale(1.02);
-        }
+.message-scan-button,
+.message-clear-button {
+    flex: 1;
+    min-height: 48px;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        .message-scan-button:disabled {
-            opacity: 0.65;
-            cursor: wait;
-            transform: none;
-        }
+.message-scan-button {
+    background: linear-gradient(90deg, #00BFFF, #007BFF);
+}
 
-        .message-note {
-            text-align: center;
-            color: #A9C8E8;
-            font-size: 12px;
-            margin-top: 15px;
-        }
+.message-clear-button {
+    background: #546E7A;
+}
 
-        /* RESULT BOX */
-        .message-result {
-            display: none;
-            margin-top: 25px;
-            padding: 22px;
-            text-align: center;
-            border-radius: 12px;
-            background: #07152E;
-            border: 1px solid #315C83;
-        }
+.message-scan-button:hover,
+.message-clear-button:hover {
+    transform: scale(1.02);
+}
 
-        .message-result h3 {
-            margin-bottom: 12px;
-            font-size: 21px;
-        }
+.message-scan-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
 
-        .message-result p {
-            color: #D1E5F8;
-            font-size: 14px;
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
+.message-note {
+    text-align: center;
+    color: #A9C8E8;
+    font-size: 12px;
+    margin-top: 15px;
+}
 
-        .message-result ul {
-            text-align: left;
-            color: #D1E5F8;
-            font-size: 13px;
-            line-height: 1.7;
-            padding-left: 22px;
-            margin-top: 12px;
-        }
+.message-result {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    text-align: left;
+    border-radius: 12px;
+    background: #07152E;
+    border: 1px solid #315C83;
+    overflow-wrap: anywhere;
+}
 
-        .message-result.safe {
-            border-color: #00FF88;
-        }
+.message-result h3 {
+    margin-bottom: 12px;
+    font-size: 21px;
+    text-align: center;
+}
 
-        .message-result.safe h3 {
-            color: #00FF88;
-        }
+.message-result p {
+    color: #D1E5F8;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
 
-        .message-result.warning {
-            border-color: #FF9800;
-        }
+.message-result ul {
+    text-align: left;
+    color: #D1E5F8;
+    font-size: 13px;
+    line-height: 1.7;
+    padding-left: 22px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
 
-        .message-result.warning h3 {
-            color: #FF9800;
-        }
+.message-result.safe { border-color: #00FF88; }
+.message-result.safe h3 { color: #00FF88; }
 
-        .message-result.danger {
-            border-color: #FF5252;
-        }
+.message-result.warning { border-color: #FF9800; }
+.message-result.warning h3 { color: #FF9800; }
 
-        .message-result.danger h3 {
-            color: #FF5252;
-        }
+.message-result.danger { border-color: #FF5252; }
+.message-result.danger h3 { color: #FF5252; }
 
-        /* SAFETY INFORMATION */
-        .message-safety {
-            margin-top: 30px;
-            padding: 20px;
-            background: #12345A;
-            border-left: 4px solid #FFD700;
-            border-radius: 10px;
-        }
+.result-language-heading {
+    color: #00E5FF !important;
+    font-weight: bold;
+    margin-top: 20px;
+    font-size: 15px !important;
+}
 
-        .message-safety h3 {
-            color: #FFD700;
-            margin-bottom: 12px;
-        }
+.telugu-result {
+    color: #00E5FF !important;
+    font-size: 15px !important;
+    line-height: 1.9 !important;
+    text-align: left;
+    padding: 10px 12px;
+    margin-top: 8px;
+    background: #102443;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
 
-        .message-safety ul {
-            padding-left: 22px;
-            color: white;
-            font-size: 14px;
-            line-height: 1.9;
-        }
+.message-safety {
+    margin-top: 30px;
+    padding: 20px;
+    background: #12345A;
+    border-left: 4px solid #FFD700;
+    border-radius: 10px;
+}
 
-        /* BACK BUTTON */
-        .message-back {
-            text-align: center;
-            margin: 30px 0 10px;
-        }
+.message-safety h3 {
+    color: #FFD700;
+    margin-bottom: 12px;
+}
 
-        .message-back a {
-            display: inline-block;
-            text-decoration: none;
-            background: #00897B;
-            color: white;
-            padding: 14px 25px;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 14px;
-        }
+.message-safety ul {
+    padding-left: 22px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.9;
+}
 
-        .message-back a:hover {
-            background: #00A896;
-        }
+.voice-panel {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #102443;
+    border: 1px solid #00D9FF;
+    border-radius: 12px;
+    text-align: center;
+}
 
-        /* COMMON FOOTER DESIGN - SAME AS EMERGENCY PAGE */
-        footer {
-            background: #07152e;
-            text-align: center;
-            padding: 22px 15px;
-            border-top: 1px solid #00D9FF;
-            color: #C5D8F5;
-        }
+.voice-panel h3 { color: #00E5FF; }
 
-        footer .school-name {
-            color: #00E5FF;
-            font-size: 16px;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 8px;
-        }
+.voice-panel p {
+    color: #C5D8F5;
+    font-size: 14px;
+    line-height: 1.6;
+}
 
-        footer .project-credit {
-            color: #C5D8F5;
-            font-size: 13px;
-            text-align: center;
-        }
+.voice-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
 
-        /* MOBILE */
-        @media (max-width: 600px) {
-            .message-container {
-                padding: 22px 14px;
-            }
+.voice-buttons button {
+    flex: 1 1 120px;
+    min-width: 110px;
+    min-height: 48px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #00D9FF;
+    color: #07152e;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
 
-            .message-heading h1 {
-                font-size: 27px;
-            }
+.voice-buttons .stop-button {
+    background: #E84B5B;
+    color: white;
+}
 
-            .message-heading h2 {
-                font-size: 18px;
-                padding: 0 5px;
-            }
+#voiceMessage {
+    min-height: 24px;
+    color: #00E5FF;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
 
-            .message-card {
-                padding: 18px;
-            }
+.message-back {
+    text-align: center;
+    margin: 30px 0 10px;
+}
 
-            .message-buttons {
-                flex-direction: column;
-            }
-        }
+.message-back a {
+    display: inline-block;
+    text-decoration: none;
+    background: #00897B;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+}
 
-        /* FORCE ALL HEADING CONTENT TO PAGE CENTER */
-        .message-heading {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            justify-content: center !important;
-            width: 100% !important;
-            text-align: center !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-        }
+.message-back a:hover { background: #00A896; }
 
-        .message-heading h1,
-        .message-heading h2,
-        .message-heading p {
-            display: block !important;
-            width: 100% !important;
-            text-align: center !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-        }
-    </style>
+footer {
+    background: #07152e;
+    text-align: center;
+    padding: 22px 15px;
+    border-top: 1px solid #00D9FF;
+    color: #C5D8F5;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+footer .school-name {
+    color: #00E5FF;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+footer .project-credit {
+    color: #C5D8F5;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .message-container {
+        padding: 20px 13px 25px;
+    }
+
+    .message-heading {
+        margin-bottom: 22px !important;
+    }
+
+    .message-icon { font-size: 52px; }
+    .message-heading h1 { font-size: 26px; }
+
+    .message-heading h2 {
+        font-size: 17px;
+        padding: 0 5px;
+    }
+
+    .message-heading p { font-size: 13px; }
+
+    .message-card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .message-card h3 { font-size: 19px; }
+
+    .message-card textarea {
+        min-height: 150px;
+        font-size: 16px;
+    }
+
+    .message-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .message-scan-button,
+    .message-clear-button {
+        width: 100%;
+        min-height: 49px;
+    }
+
+    .message-result { padding: 15px; }
+    .message-result h3 { font-size: 18px; }
+    .message-result p { font-size: 14px; }
+
+    .voice-panel { padding: 15px; }
+    .voice-buttons { flex-direction: column; }
+
+    .voice-buttons button {
+        width: 100%;
+        flex: 1 1 auto;
+        min-height: 49px;
+    }
+
+    .message-safety { padding: 16px; }
+
+    .message-back a {
+        width: 100%;
+        padding: 14px 12px;
+    }
+
+    footer {
+        padding: 16px 8px;
+        font-size: 13px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <main class="message-container">
+<main class="message-container">
 
-        <!-- PAGE HEADING -->
-        <section class="message-heading">
+    <section class="message-heading">
+        <div class="message-icon">💬</div>
+        <h1>MESSAGE SCAM SCANNER</h1>
+        <h2>Intelligent SMS &amp; WhatsApp Security Checker</h2>
+        <p>
+            Check suspicious messages before clicking links
+            or sharing personal information.
+        </p>
+    </section>
 
-            <div class="message-icon">💬</div>
+    <section class="message-card">
 
-            <h1>MESSAGE SCAM SCANNER</h1>
+        <h3>🔍 Scan Your Message</h3>
 
-            <h2>Intelligent SMS &amp; WhatsApp Security Checker</h2>
+        <label for="messageInput">
+            Paste SMS or WhatsApp message here
+        </label>
+
+        <textarea
+            id="messageInput"
+            placeholder="Example: Congratulations! You have won a prize. Click here to claim your reward..."
+        ></textarea>
+
+        <div class="message-buttons">
+
+            <button
+                type="button"
+                class="message-scan-button"
+                id="scanButton"
+                onclick="scanMessage()"
+            >
+                🛡️ SCAN MESSAGE
+            </button>
+
+            <button
+                type="button"
+                class="message-clear-button"
+                id="clearButton"
+                onclick="clearMessage()"
+            >
+                CLEAR
+            </button>
+
+        </div>
+
+        <p class="message-note">
+            Never share OTP, UPI PIN or passwords.
+        </p>
+
+        <div
+            id="messageResult"
+            class="message-result"
+            aria-live="polite"
+        ></div>
+
+        <section class="voice-panel" id="voicePanel">
+
+            <h3>🔊 English Voice Assistance</h3>
 
             <p>
-                Check suspicious messages before clicking links
-                or sharing personal information.
+                Press Play English to hear the classification,
+                risk level, AI explanation and safety recommendation.
             </p>
 
-        </section>
+            <div class="voice-buttons">
 
-        <!-- MESSAGE INPUT -->
-        <section class="message-card">
-
-            <h3>🔍 Scan Your Message</h3>
-
-            <label for="messageInput">
-                Paste SMS or WhatsApp message here
-            </label>
-
-            <textarea
-                id="messageInput"
-                placeholder="Example: Congratulations! You have won a prize. Click here to claim your reward..."></textarea>
-
-            <div class="message-buttons">
-
-                <button
-                    type="button"
-                    class="message-scan-button"
-                    id="scanButton"
-                    onclick="scanMessage()">
-                    🛡️ SCAN MESSAGE
+                <button type="button" id="englishVoice">
+                    🔊 Play English
                 </button>
 
-                <button
-                    type="button"
-                    class="message-clear-button"
-                    onclick="clearMessage()">
-                    CLEAR
+                <button type="button" id="stopVoice" class="stop-button">
+                    ⏹ Stop
                 </button>
 
             </div>
 
-            <p class="message-note">
-                Never share OTP, UPI PIN or passwords.
+            <p id="voiceMessage" aria-live="polite">
+                Scan a message first.
             </p>
 
-            <div
-                id="messageResult"
-                class="message-result"
-                aria-live="polite">
-            </div>
-
         </section>
 
-        <!-- SAFETY INFORMATION -->
-        <section class="message-safety">
+    </section>
 
-            <h3>💡 Common Message Scam Warnings</h3>
+    <section class="message-safety">
 
-            <ul>
-                <li>Fake lottery and prize-winning messages.</li>
-                <li>Unknown links asking you to click immediately.</li>
-                <li>Messages asking for OTP or UPI PIN.</li>
-                <li>Fake bank account blocking alerts.</li>
-                <li>Fraudulent job and investment offers.</li>
-                <li>Messages asking you to install unknown applications.</li>
-            </ul>
+        <h3>💡 Common Message Scam Warnings</h3>
 
-        </section>
+        <ul>
+            <li>Fake lottery and prize-winning messages.</li>
+            <li>Unknown links asking you to click immediately.</li>
+            <li>Messages asking for OTP or UPI PIN.</li>
+            <li>Fake bank account blocking alerts.</li>
+            <li>Fraudulent job and investment offers.</li>
+            <li>Messages asking you to install unknown applications.</li>
+        </ul>
 
-        <!-- BACK BUTTON -->
-        <div class="message-back">
-            <a href="home.html">← BACK TO DASHBOARD</a>
-        </div>
+    </section>
 
-    </main>
+    <div class="message-back">
+        <a href="home.html">← BACK TO DASHBOARD</a>
+    </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="school-name">
-            KRISHNAVENI CONCEPT SCHOOL, TANDUR
-        </div>
+</main>
 
-        <div class="project-credit">
-            Project designed by Hare Krishna, Grade 8
-        </div>
-    </footer>
+<footer>
+    <div class="school-name">
+        KRISHNAVENI CONCEPT SCHOOL, TANDUR
+    </div>
 
-    <!-- JAVASCRIPT -->
-    <script>
+    <div class="project-credit">
+        Project designed by Sri Dhanush, Grade 7
+    </div>
+</footer>
 
-        const messageInput = document.getElementById("messageInput");
-        const messageResult = document.getElementById("messageResult");
-        const scanButton = document.getElementById("scanButton");
+<script>
 
-        // BACKEND API ADDRESS
-        const API_URL = "http://127.0.0.1:8000/analyze-message";
+const API_URL =
+    "https://cyber-shield-ai-3-h8pq.onrender.com/analyze-message";
 
+const messageInput = document.getElementById("messageInput");
+const messageResult = document.getElementById("messageResult");
+const scanButton = document.getElementById("scanButton");
+const voicePanel = document.getElementById("voicePanel");
+const voiceMessage = document.getElementById("voiceMessage");
 
-        // SAVE SCAN TO HISTORY
-        function saveScan(content, status) {
+let currentEnglishText = "";
+let speechRequestId = 0;
 
-            try {
+/* STOP VOICE */
+function stopAllAudio() {
 
-                let history = JSON.parse(
-                    localStorage.getItem("cyberShieldHistory") || "[]"
-                );
+    speechRequestId++;
 
-                if (!Array.isArray(history)) {
-                    history = [];
-                }
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+}
 
-                const record = {
-                    date: new Date().toLocaleString(),
-                    type: "Message",
-                    content: content,
-                    status: status
-                };
+/* TELUGU RISK TRANSLATION */
+function getTeluguRisk(risk) {
 
-                history.unshift(record);
-                history = history.slice(0, 500);
+    const value = String(risk || "").toUpperCase();
 
-                localStorage.setItem(
-                    "cyberShieldHistory",
-                    JSON.stringify(history)
-                );
+    if (value.includes("CRITICAL")) return "అత్యంత ప్రమాదకరం";
+    if (value.includes("HIGH")) return "అధిక ప్రమాదం";
+    if (value.includes("MEDIUM")) return "మధ్యస్థ ప్రమాదం";
+    if (value.includes("LOW")) return "తక్కువ ప్రమాదం";
+    if (value.includes("SAFE")) return "తక్కువ ప్రమాదం";
+    if (value.includes("UNKNOWN")) return "తెలియదు";
 
-                return true;
+    return "నిర్ధారించబడలేదు";
+}
 
-            } catch (error) {
+/* SAVE HISTORY */
+function saveScan(content, status) {
 
-                console.error("History saving error:", error);
-                return false;
+    try {
 
-            }
-        }
+        let history = JSON.parse(
+            localStorage.getItem("cyberShieldHistory") || "[]"
+        );
 
+        if (!Array.isArray(history)) history = [];
 
-        // DISPLAY RESULT SAFELY
-        function displayResult(data, message) {
+        history.unshift({
+            date: new Date().toLocaleString(),
+            type: "Message",
+            content: content,
+            status: status
+        });
 
-            const isSpam = data.classification === "SPAM";
+        history = history.slice(0, 500);
 
-            const cssClass = isSpam ? "danger" : "warning";
+        localStorage.setItem(
+            "cyberShieldHistory",
+            JSON.stringify(history)
+        );
 
-            const icon = isSpam ? "🚨" : "🔎";
+        return true;
 
-            const title = isSpam
-                ? "HIGH RISK MESSAGE - AI DETECTED SPAM"
-                : "MESSAGE NOT FLAGGED AS SPAM";
+    } catch (error) {
 
-            const saved = saveScan(
-                message,
-                isSpam ? "High Risk" : "Not Flagged"
+        console.error("History saving error:", error);
+        return false;
+
+    }
+}
+
+/* SAFE TEXT DISPLAY */
+function addParagraph(parent, text, className) {
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text || "";
+
+    if (className) paragraph.className = className;
+
+    parent.appendChild(paragraph);
+
+    return paragraph;
+}
+
+/* RESULT DISPLAY */
+function displayResult(data, message) {
+
+    const classification =
+        String(data.classification || "").toUpperCase().trim();
+
+    const isSpam = classification === "SPAM";
+
+    const isKnownSafe = [
+        "HAM",
+        "SAFE",
+        "NOT_SPAM",
+        "NOT SPAM",
+        "NOT-SPAM"
+    ].includes(classification);
+
+    let cssClass;
+    let icon;
+    let title;
+    let historyStatus;
+    let englishExplanation;
+    let teluguTitle;
+    let teluguExplanation;
+    let englishRecommendation;
+    let teluguRecommendation;
+
+    if (isSpam) {
+
+        cssClass = "danger";
+        icon = "🚨";
+        title = "HIGH RISK MESSAGE - AI DETECTED SPAM";
+        historyStatus = "High Risk";
+
+        englishExplanation =
+            "The AI has identified suspicious characteristics that may indicate a scam or spam message. " +
+            "The message may be attempting to trick you into clicking a link, sharing personal information, " +
+            "or responding to a fraudulent offer.";
+
+        teluguTitle =
+            "అధిక ప్రమాదం గల సందేశం - మోసపూరిత సందేశంగా గుర్తించబడింది";
+
+        teluguExplanation =
+            "హెచ్చరిక! ఈ సందేశంలో మోసం లేదా స్పామ్‌కు సంబంధించిన అనుమానాస్పద లక్షణాలు గుర్తించబడ్డాయి. " +
+            "లింక్‌లను తెరవకండి. OTP, UPI PIN, బ్యాంక్ వివరాలు లేదా పాస్‌వర్డ్‌లను ఎవరికీ ఇవ్వకండి.";
+
+        englishRecommendation =
+            "Do not click links or reply to this message. Never share OTPs, UPI PINs, passwords or banking details. Verify the sender through an official channel.";
+
+        teluguRecommendation =
+            "ఈ సందేశంలోని లింక్‌లను తెరవకండి మరియు సందేశానికి స్పందించకండి. OTP, UPI PIN, పాస్‌వర్డ్‌లు లేదా బ్యాంక్ వివరాలను ఎవరికీ ఇవ్వకండి. అధికారిక మార్గం ద్వారా పంపిన వ్యక్తిని ధృవీకరించండి.";
+
+    } else if (isKnownSafe) {
+
+        cssClass = "safe";
+        icon = "✅";
+        title = "MESSAGE NOT FLAGGED AS SPAM";
+        historyStatus = "Not Flagged";
+
+        englishExplanation =
+            "The AI checked this message and did not identify it as spam. " +
+            "However, this does not guarantee that the message or any links in it are completely safe. " +
+            "Always verify the sender before taking action.";
+
+        teluguTitle =
+            "సందేశం స్పామ్‌గా గుర్తించబడలేదు";
+
+        teluguExplanation =
+            "AI ఈ సందేశాన్ని పరిశీలించింది. ప్రస్తుతం ఇది స్పామ్‌గా గుర్తించబడలేదు. " +
+            "అయితే ఈ సందేశం లేదా ఇందులోని లింక్‌లు పూర్తిగా సురక్షితమైనవని హామీ ఇవ్వలేము. " +
+            "ఏదైనా చర్య తీసుకునే ముందు పంపిన వ్యక్తిని ధృవీకరించండి.";
+
+        englishRecommendation =
+            "Do not share personal or banking details unnecessarily. Check website addresses carefully before opening links.";
+
+        teluguRecommendation =
+            "అవసరం లేకుండా వ్యక్తిగత లేదా బ్యాంకింగ్ వివరాలను పంచుకోకండి. లింక్‌లను తెరవడానికి ముందు వెబ్‌సైట్ చిరునామాలను జాగ్రత్తగా పరిశీలించండి.";
+
+    } else {
+
+        cssClass = "warning";
+        icon = "⚠️";
+        title = "MESSAGE RESULT UNVERIFIED";
+        historyStatus = "Unverified";
+
+        englishExplanation =
+            "The AI could not confidently determine whether this message is safe or fraudulent. " +
+            "Treat the message with caution until you independently verify the sender and its contents.";
+
+        teluguTitle =
+            "సందేశం భద్రత నిర్ధారించబడలేదు";
+
+        teluguExplanation =
+            "ఈ సందేశం సురక్షితమైనదా లేదా మోసపూరితమైనదా అని AI స్పష్టంగా నిర్ధారించలేకపోయింది. " +
+            "పంపిన వ్యక్తిని మరియు సందేశంలోని వివరాలను ధృవీకరించే వరకు జాగ్రత్తగా ఉండండి.";
+
+        englishRecommendation =
+            "Do not click unknown links or share personal information. Verify the sender using an official contact method.";
+
+        teluguRecommendation =
+            "తెలియని లింక్‌లను తెరవకండి మరియు వ్యక్తిగత వివరాలను పంచుకోకండి. అధికారిక సంప్రదింపు మార్గం ద్వారా పంపిన వ్యక్తిని ధృవీకరించండి.";
+
+    }
+
+    const saved = saveScan(message, historyStatus);
+
+    messageResult.innerHTML = "";
+    messageResult.className = "message-result " + cssClass;
+
+    /* MAIN RESULT */
+    const heading = document.createElement("h3");
+    heading.textContent = icon + " " + title;
+    messageResult.appendChild(heading);
+
+    /* ENGLISH CLASSIFICATION */
+    addParagraph(
+        messageResult,
+        "AI Classification: " + (data.classification || "UNKNOWN")
+    );
+
+    /* TELUGU CLASSIFICATION */
+    addParagraph(
+        messageResult,
+        "AI వర్గీకరణ: " + teluguTitle,
+        "telugu-result"
+    );
+
+    /* RISK LEVEL */
+    const risk = data.risk_level || "UNKNOWN";
+
+    addParagraph(
+        messageResult,
+        "Risk Level: " + risk
+    );
+
+    addParagraph(
+        messageResult,
+        "ప్రమాద స్థాయి: " + getTeluguRisk(risk),
+        "telugu-result"
+    );
+
+    /* AI SCORE */
+    const score = typeof data.model_score_percent === "number"
+        ? data.model_score_percent + "%"
+        : "Not available";
+
+    addParagraph(
+        messageResult,
+        "AI Model Score: " + score
+    );
+
+    addParagraph(
+        messageResult,
+        "AI మోడల్ స్కోర్: " + score,
+        "telugu-result"
+    );
+
+    /* ENGLISH EXPLANATION */
+    addParagraph(
+        messageResult,
+        "AI Explanation:",
+        "result-language-heading"
+    );
+
+    addParagraph(
+        messageResult,
+        data.explanation || englishExplanation
+    );
+
+    /* TELUGU EXPLANATION */
+    addParagraph(
+        messageResult,
+        "AI వివరణ:",
+        "result-language-heading"
+    );
+
+    addParagraph(
+        messageResult,
+        teluguExplanation,
+        "telugu-result"
+    );
+
+    /* DETECTION DETAILS */
+    addParagraph(
+        messageResult,
+        "AI Detection Details:",
+        "result-language-heading"
+    );
+
+    let reasonsText = "";
+
+    if (Array.isArray(data.reasons) && data.reasons.length > 0) {
+
+        const reasonsList = document.createElement("ul");
+
+        data.reasons.forEach(function(reason) {
+
+            const item = document.createElement("li");
+            item.textContent = reason;
+            reasonsList.appendChild(item);
+
+        });
+
+        messageResult.appendChild(reasonsList);
+
+        reasonsText = data.reasons.join(". ");
+
+    } else {
+
+        addParagraph(
+            messageResult,
+            "No additional detection details were provided."
+        );
+
+    }
+
+    /* TELUGU DETECTION SUMMARY */
+    addParagraph(
+        messageResult,
+        "గుర్తించిన వివరాలు:",
+        "result-language-heading"
+    );
+
+    addParagraph(
+        messageResult,
+        teluguExplanation,
+        "telugu-result"
+    );
+
+    /* ENGLISH RECOMMENDATION */
+    addParagraph(
+        messageResult,
+        "Safety Recommendation:",
+        "result-language-heading"
+    );
+
+    const recommendation =
+        data.recommendation || englishRecommendation;
+
+    addParagraph(
+        messageResult,
+        recommendation
+    );
+
+    /* TELUGU RECOMMENDATION */
+    addParagraph(
+        messageResult,
+        "భద్రతా సూచన:",
+        "result-language-heading"
+    );
+
+    addParagraph(
+        messageResult,
+        teluguRecommendation,
+        "telugu-result"
+    );
+
+    /* ADDITIONAL INFORMATION */
+    if (data.notice) {
+
+        addParagraph(
+            messageResult,
+            "Additional Information: " + data.notice
+        );
+
+    }
+
+    /* HISTORY STATUS */
+    const historyMessage = document.createElement("p");
+    historyMessage.style.marginTop = "15px";
+    historyMessage.style.fontSize = "12px";
+
+    historyMessage.textContent = saved
+        ? "✓ Scan saved successfully in History."
+        : "⚠ Scan completed, but could not save in History.";
+
+    messageResult.appendChild(historyMessage);
+
+    /* ENGLISH AUDIO TEXT ONLY */
+    currentEnglishText =
+        "Message scanning result. " +
+        title +
+        ". AI classification: " + classification +
+        ". Risk level: " + risk +
+        ". AI model score: " + score +
+        ". AI explanation: " +
+        (data.explanation || englishExplanation) +
+        ". Detection details: " +
+        (reasonsText || "No additional detection details were provided.") +
+        ". Safety recommendation: " + recommendation;
+
+    if (data.notice) {
+        currentEnglishText += ". Additional information: " + data.notice;
+    }
+
+    messageResult.style.display = "block";
+    voicePanel.style.display = "block";
+
+    voiceMessage.textContent =
+        "Result ready. Press Play English to listen.";
+
+    voicePanel.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+/* CONNECTION ERROR */
+function displayError(message) {
+
+    currentEnglishText =
+        "Warning. Message scanning could not be completed. " +
+        "Please try again later. " + message;
+
+    messageResult.innerHTML = "";
+    messageResult.className = "message-result warning";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "⚠️ AI CONNECTION ERROR";
+    messageResult.appendChild(heading);
+
+    addParagraph(
+        messageResult,
+        "English: Unable to complete message analysis. " + message
+    );
+
+    addParagraph(
+        messageResult,
+        "తెలుగు: సందేశ విశ్లేషణ పూర్తికాలేదు. దయచేసి మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+        "telugu-result"
+    );
+
+    messageResult.style.display = "block";
+    voicePanel.style.display = "block";
+
+    voiceMessage.textContent =
+        "Scanning error. Press Play English to hear the message.";
+}
+
+/* SCAN MESSAGE */
+async function scanMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (message === "") {
+        alert("Please enter a message to scan.");
+        messageInput.focus();
+        return;
+    }
+
+    if (message.length > 2000) {
+        alert("Please enter a message with no more than 2000 characters.");
+        return;
+    }
+
+    stopAllAudio();
+
+    currentEnglishText = "";
+    voicePanel.style.display = "none";
+
+    scanButton.disabled = true;
+    scanButton.textContent = "⏳ ANALYSING MESSAGE...";
+
+    messageResult.innerHTML = "";
+    messageResult.className = "message-result";
+    messageResult.style.display = "none";
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Backend returned HTTP " + response.status
             );
-
-            messageResult.innerHTML = "";
-            messageResult.className = "message-result " + cssClass;
-
-            // HEADING
-            const heading = document.createElement("h3");
-            heading.textContent = icon + " " + title;
-
-            // CLASSIFICATION
-            const classification = document.createElement("p");
-            classification.textContent =
-                "AI Classification: " + data.classification;
-
-            // RISK LEVEL
-            const risk = document.createElement("p");
-            risk.textContent =
-                "Risk Level: " + data.risk_level;
-
-            // MODEL SCORE
-            const score = document.createElement("p");
-            score.textContent =
-                "AI Model Score: " + data.model_score_percent + "%";
-
-            // REASONS
-            const reasonHeading = document.createElement("p");
-            reasonHeading.style.fontWeight = "bold";
-            reasonHeading.style.marginTop = "15px";
-            reasonHeading.textContent = "Detection Details:";
-
-            const reasonsList = document.createElement("ul");
-
-            if (Array.isArray(data.reasons)) {
-
-                data.reasons.forEach(reason => {
-
-                    const item = document.createElement("li");
-                    item.textContent = reason;
-                    reasonsList.appendChild(item);
-
-                });
-
-            }
-
-            // RECOMMENDATION
-            const recommendationHeading = document.createElement("p");
-            recommendationHeading.style.fontWeight = "bold";
-            recommendationHeading.style.marginTop = "15px";
-            recommendationHeading.textContent = "Safety Recommendation:";
-
-            const recommendation = document.createElement("p");
-            recommendation.textContent = data.recommendation;
-
-            // AI LIMITATION NOTICE
-            const notice = document.createElement("p");
-            notice.style.color = "#FFD700";
-            notice.style.fontSize = "12px";
-            notice.style.marginTop = "15px";
-            notice.textContent = data.notice;
-
-            // HISTORY STATUS
-            const historyMessage = document.createElement("p");
-            historyMessage.style.marginTop = "15px";
-            historyMessage.style.fontSize = "12px";
-
-            historyMessage.textContent = saved
-                ? "✓ Scan saved successfully in History."
-                : "⚠ Scan completed, but could not save in History.";
-
-            // ADD ELEMENTS
-            messageResult.appendChild(heading);
-            messageResult.appendChild(classification);
-            messageResult.appendChild(risk);
-            messageResult.appendChild(score);
-            messageResult.appendChild(reasonHeading);
-
-            if (reasonsList.children.length > 0) {
-                messageResult.appendChild(reasonsList);
-            }
-
-            messageResult.appendChild(recommendationHeading);
-            messageResult.appendChild(recommendation);
-            messageResult.appendChild(notice);
-            messageResult.appendChild(historyMessage);
-
-            messageResult.style.display = "block";
         }
 
+        const data = await response.json();
 
-        // SCAN MESSAGE USING AI BACKEND
-        async function scanMessage() {
+        console.log("Message Backend Response:", data);
 
-            const message = messageInput.value.trim();
-
-            if (message === "") {
-                alert("Please enter a message to scan.");
-                messageInput.focus();
-                return;
-            }
-
-            if (message.length > 2000) {
-                alert("Please enter a message with no more than 2000 characters.");
-                return;
-            }
-
-            scanButton.disabled = true;
-            scanButton.textContent = "⏳ ANALYSING MESSAGE...";
-
-            messageResult.innerHTML = "";
-            messageResult.className = "message-result";
-            messageResult.style.display = "none";
-
-            try {
-
-                const response = await fetch(API_URL, {
-
-                    method: "POST",
-
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-
-                    body: JSON.stringify({
-                        message: message
-                    })
-
-                });
-
-                if (!response.ok) {
-                    throw new Error(
-                        "Backend returned HTTP " + response.status
-                    );
-                }
-
-                const data = await response.json();
-
-                if (
-                    data.status !== "success" ||
-                    !data.classification ||
-                    typeof data.model_score_percent !== "number"
-                ) {
-                    throw new Error(
-                        data.message || "Invalid AI response."
-                    );
-                }
-
-                displayResult(data, message);
-
-            } catch (error) {
-
-                console.error("AI scanning error:", error);
-
-                messageResult.innerHTML = "";
-                messageResult.className = "message-result warning";
-
-                const heading = document.createElement("h3");
-                heading.textContent = "⚠️ AI CONNECTION ERROR";
-
-                const paragraph = document.createElement("p");
-                paragraph.textContent =
-                    "Unable to connect to the Cyber Shield AI backend. " +
-                    "Please check whether the Python backend is running.";
-
-                const details = document.createElement("p");
-                details.style.fontSize = "12px";
-                details.textContent =
-                    "Technical detail: " + error.message;
-
-                messageResult.appendChild(heading);
-                messageResult.appendChild(paragraph);
-                messageResult.appendChild(details);
-
-                messageResult.style.display = "block";
-
-            } finally {
-
-                scanButton.disabled = false;
-                scanButton.textContent = "🛡️ SCAN MESSAGE";
-
-            }
+        if (
+            data.status !== "success" ||
+            !data.classification
+        ) {
+            throw new Error(
+                data.message || "Invalid AI response."
+            );
         }
 
+        displayResult(data, message);
 
-        // CLEAR MESSAGE
-        function clearMessage() {
+    } catch (error) {
 
-            messageInput.value = "";
-            messageResult.innerHTML = "";
-            messageResult.className = "message-result";
-            messageResult.style.display = "none";
+        console.error("AI scanning error:", error);
 
-            messageInput.focus();
+        displayError(
+            error.message || "Unknown connection error."
+        );
 
+    } finally {
+
+        scanButton.disabled = false;
+        scanButton.textContent = "🛡️ SCAN MESSAGE";
+
+    }
+}
+
+/* GET ENGLISH VOICE */
+function getEnglishVoice() {
+
+    if (!("speechSynthesis" in window)) {
+        return null;
+    }
+
+    const voices = window.speechSynthesis.getVoices();
+
+    if (!voices || voices.length === 0) {
+        return null;
+    }
+
+    return (
+        voices.find(function(voice) {
+            return voice.lang.toLowerCase() === "en-in";
+        }) ||
+
+        voices.find(function(voice) {
+            return voice.lang.toLowerCase().startsWith("en-");
+        }) ||
+
+        voices.find(function(voice) {
+            return voice.lang.toLowerCase() === "en";
+        }) ||
+
+        null
+    );
+}
+
+/* PLAY ENGLISH AUDIO */
+document.getElementById("englishVoice").addEventListener("click", function() {
+
+    if (!currentEnglishText) {
+        voiceMessage.textContent =
+            "Please scan a message first.";
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+        voiceMessage.textContent =
+            "English speech is not supported by this browser.";
+        return;
+    }
+
+    stopAllAudio();
+
+    const thisRequestId = speechRequestId;
+
+    const speech = new SpeechSynthesisUtterance(currentEnglishText);
+
+    speech.lang = "en-IN";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    const selectedVoice = getEnglishVoice();
+
+    if (selectedVoice) {
+        speech.voice = selectedVoice;
+        speech.lang = selectedVoice.lang;
+    }
+
+    speech.onstart = function() {
+
+        if (thisRequestId === speechRequestId) {
+            voiceMessage.textContent = "English voice playing...";
         }
 
+    };
 
-        // PWA SERVICE WORKER
-        if ("serviceWorker" in navigator) {
+    speech.onend = function() {
 
-            window.addEventListener("load", function() {
+        if (thisRequestId === speechRequestId) {
+            voiceMessage.textContent = "English voice completed.";
+        }
 
-                navigator.serviceWorker.register("./service-worker.js")
+    };
 
-                    .then(function(registration) {
-                        console.log(
-                            "Cyber Shield AI PWA registered:",
-                            registration.scope
-                        );
-                    })
+    speech.onerror = function(event) {
 
-                    .catch(function(error) {
-                        console.error(
-                            "Service worker registration failed:",
-                            error
-                        );
-                    });
+        if (thisRequestId === speechRequestId) {
+            console.error("English speech error:", event);
 
+            voiceMessage.textContent =
+                "English voice playback failed. Please try again.";
+        }
+
+    };
+
+    try {
+
+        window.speechSynthesis.speak(speech);
+
+    } catch (error) {
+
+        console.error("English voice error:", error);
+
+        voiceMessage.textContent =
+            "Unable to play English voice.";
+
+    }
+
+});
+
+/* LOAD BROWSER VOICES */
+if ("speechSynthesis" in window) {
+
+    window.speechSynthesis.onvoiceschanged = function() {
+        window.speechSynthesis.getVoices();
+    };
+
+    window.speechSynthesis.getVoices();
+
+}
+
+/* STOP VOICE */
+document.getElementById("stopVoice").addEventListener("click", function() {
+
+    stopAllAudio();
+    voiceMessage.textContent = "Voice stopped.";
+
+});
+
+/* CLEAR MESSAGE */
+function clearMessage() {
+
+    stopAllAudio();
+
+    messageInput.value = "";
+
+    messageResult.innerHTML = "";
+    messageResult.className = "message-result";
+    messageResult.style.display = "none";
+
+    voicePanel.style.display = "none";
+
+    currentEnglishText = "";
+
+    voiceMessage.textContent = "Scan a message first.";
+
+    messageInput.focus();
+
+}
+
+/* PWA SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+
+            .then(function(registration) {
+                console.log(
+                    "Cyber Shield AI PWA registered:",
+                    registration.scope
+                );
+            })
+
+            .catch(function(error) {
+                console.error(
+                    "Service worker registration failed:",
+                    error
+                );
             });
 
-        }
+    });
 
-    </script>
+}
+
+</script>
 
 </body>
 </html>
-
 
